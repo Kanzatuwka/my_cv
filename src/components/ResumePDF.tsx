@@ -18,11 +18,11 @@ import profilePhoto from '../assets/images/profile.png';
 
 // Register fonts to embed them in the PDF. This naturally increases the file size to at least 40-50KB (overcoming the 8KB limit of Stepstone) and provides a highly polished typography layout.
 Font.register({
-  family: 'Inter',
+  family: 'IBM Plex Sans',
   fonts: [
-    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.ttf', fontWeight: 400 },
-    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.ttf', fontWeight: 700 },
-    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-italic.ttf', fontWeight: 400, fontStyle: 'italic' }
+    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-sans@latest/latin-400-normal.ttf', fontWeight: 400 },
+    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-sans@latest/latin-700-normal.ttf', fontWeight: 700 },
+    { src: 'https://cdn.jsdelivr.net/fontsource/fonts/ibm-plex-sans@latest/latin-400-italic.ttf', fontWeight: 400, fontStyle: 'italic' }
   ]
 });
 
@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     padding: 35,
     fontSize: 9.5,
     color: '#1e293b', // slate-800
-    fontFamily: 'Inter',
+    fontFamily: 'IBM Plex Sans',
     lineHeight: 1.45,
   },
   header: {
@@ -227,7 +227,14 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         {/* Profile / Professional Summary */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>{T.sections.intro}</Text>
-          <Text style={styles.description}>{T.profile.description}</Text>
+          <Text style={[styles.description, { marginBottom: 4 }]}>
+            <Text style={styles.skillLabel}>{T.profile.profileLabel}: </Text>
+            {T.profile.description}
+          </Text>
+          <Text style={styles.description}>
+            <Text style={styles.skillLabel}>{T.profile.goalsLabel}: </Text>
+            {T.profile.goals}
+          </Text>
         </View>
 
         {/* Core & Technical Skills */}
@@ -237,6 +244,11 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
           <Text style={styles.skillLine}>
             <Text style={styles.skillLabel}>{T.skill_headers.core}: </Text>
             <Text style={styles.skillText}>{SKILLS.core.join(', ')}</Text>
+          </Text>
+
+          <Text style={styles.skillLine}>
+            <Text style={styles.skillLabel}>{T.skill_headers.ai}: </Text>
+            <Text style={styles.skillText}>{SKILLS.ai.join(', ')}</Text>
           </Text>
           
           <Text style={styles.skillLine}>
@@ -284,7 +296,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
             <View key={idx} style={styles.expItem}>
               <View style={styles.expHeader}>
                 <Text style={styles.expRole}>{lang === 'de' ? exp.role_de : exp.role_en}</Text>
-                <Text style={styles.expPeriod}>{exp.period}</Text>
+                <Text style={styles.expPeriod}>{lang === 'de' ? exp.period : exp.period_en}</Text>
               </View>
               <View style={styles.expSubHeader}>
                 <Text style={styles.expCompany}>{exp.company}</Text>

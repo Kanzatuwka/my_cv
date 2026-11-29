@@ -14,9 +14,12 @@ export const TRANSLATIONS = {
     },
     profile: {
       name: "Oleksandr Prykhodko",
-      title: "Flutter App Entwickler",
+      title: "Junior Software- & Webentwickler",
       location: "Berlin, Deutschland",
-      description: "IT-Spezialist mit mehrjähriger Erfahrung im Mobile- und Netzwerk-Testing, der den Wechsel in die App-Entwicklung gezielt vollzogen hat. Durch meinen Hintergrund in der Qualitätssicherung entwickle ich Flutter-Anwendungen mit einem ausgeprägten Blick für Stabilität, Performance und Benutzerfreundlichkeit. Ich setze auf sauberen, gut strukturierten Code und nutze moderne, KI-gestützte Entwicklungsprozesse, um skalierbare Cross-Plattform-Apps effizient und in hoher Qualität umzusetzen.",
+      profileLabel: "Profil",
+      description: "Software- und Webentwickler mit Fokus auf moderne Web- und Cross-Plattform-Technologien (React, TypeScript, Flutter, Dart) sowie fundiertem Hintergrund im Mobile-, Netzwerk- und Automotive-Testing (u. a. 4G/5G, ADAS). Durch meine Erfahrung in der Qualitätssicherung, Log-Analyse und internationalen Teamarbeit entwickle ich wartbare Anwendungen mit besonderem Fokus auf Stabilität, Performance und saubere Architektur. Moderne KI-Werkzeuge (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) setze ich gezielt für schnelleres Prototyping, Debugging und strukturierte Code-Qualität ein.",
+      goalsLabel: "Ziele",
+      goals: "Einstieg als Junior Software- oder Webentwickler (auch im Rahmen eines Praktikums) in einem praxisorientierten Team in Deutschland, um produktive Web- und App-Lösungen mitzugestalten, mein Wissen in realen Codebasen zu vertiefen und verlässlich zum Projekterfolg beizutragen.",
       status: "Verfügbar ab sofort"
     },
     sections: {
@@ -66,14 +69,15 @@ export const TRANSLATIONS = {
     qual_items: [
       "Aufbau fundierter Programmierkenntnisse in Dart sowie Anwendung in realen Entwicklungsprojekten.",
       "Vertiefte Erfahrung in der Entwicklung plattformübergreifender Anwendungen mit dem Flutter-Framework (Mobile, Web und Desktop).",
-      "Einsatz moderner KI-gestützter Entwicklungswerkzeuge zur Optimierung von Softwarearchitektur, Debugging und Implementierung (darunter: Claude CLI, Gemini CLI, Google AI Studio).",
+      "Einsatz moderner KI-gestützter Entwicklungswerkzeuge zur Optimierung von Softwarearchitektur, Debugging und Implementierung (darunter: Claude Code, Gemini CLI, Google AI Studio).",
       "Entwicklung und Umsetzung von 2 eigenständigen Softwareprojekten, inklusive Konzeption, Implementierung und funktionaler Prototypen.",
       "Anwendung KI-gestützter Workflows zur Beschleunigung von Entwicklungsprozessen und Verbesserung der Codequalität.",
       "Kontinuierliche Weiterentwicklung der Projekte mit Fokus auf Skalierbarkeit, Erweiterbarkeit und Produktreife."
     ],
     skill_headers: {
       core: "Programmierung",
-      mobile: "Mobile & Hardware",
+      ai: "AI & Tooling",
+      mobile: "Mobile, Testing & Systeme",
       soft: "Expertise & Soft Skills"
     }
   },
@@ -85,9 +89,12 @@ export const TRANSLATIONS = {
     },
     profile: {
       name: "Oleksandr Prykhodko",
-      title: "Flutter App Developer",
+      title: "Junior Software / Web Developer",
       location: "Berlin, Germany",
-      description: "IT specialist with several years of experience in mobile and network testing who has made a deliberate transition into app development. My background in quality assurance allows me to build Flutter applications with a strong focus on stability, performance, and usability. I write clean, well-structured code and apply modern, AI-assisted development processes to deliver scalable cross-platform apps efficiently and at a high level of quality.",
+      profileLabel: "Profile",
+      description: "Software and web developer focused on modern web and cross-platform technologies (React, TypeScript, Flutter, Dart) with a strong background in mobile, network, and automotive testing (including 4G/5G and ADAS). My experience in quality assurance, log analysis, and international teamwork helps me build maintainable applications with a sharp eye for stability, performance, and clean architecture. I use modern AI tools (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) practically to speed up prototyping, debugging, and code quality.",
+      goalsLabel: "Goals",
+      goals: "Seeking a Junior Software or Web Developer role (or internship) within a hands-on engineering team in Germany to contribute to production web and app solutions, grow within real-world codebases, and deliver dependable results.",
       status: "Available immediately"
     },
     sections: {
@@ -137,14 +144,15 @@ export const TRANSLATIONS = {
     qual_items: [
       "Development of solid programming skills in Dart and their application in real-world development projects.",
       "Deepened experience in developing cross-platform applications with the Flutter framework (Mobile, Web, and Desktop).",
-      "Utilization of modern AI-assisted development tools to optimize software architecture, debugging, and implementation (including: Claude CLI, Gemini CLI, Google AI Studio).",
+      "Utilization of modern AI-assisted development tools to optimize software architecture, debugging, and implementation (including: Claude Code, Gemini CLI, Google AI Studio).",
       "Development and implementation of 2 independent software projects, including conceptualization, implementation, and functional prototypes.",
       "Application of AI-assisted workflows to accelerate development processes and enhance code quality.",
       "Continuous further development of the projects with a focus on scalability, extensibility, and product readiness."
     ],
     skill_headers: {
       core: "Programming",
-      mobile: "Mobile & Hardware",
+      ai: "AI & Tooling",
+      mobile: "Mobile, Testing & Systems",
       soft: "Expertise & Soft Skills"
     }
   }
@@ -158,9 +166,13 @@ export const PROFILE = {
 };
 
 export const SKILLS = {
-  core: ["Flutter", "Dart", "Firebase", "React", "TypeScript", "JavaScript", "HTML/CSS", "Claude CLI", "Gemini CLI", "Google AI Studio", "GPT", "Local LLMs via LM Studio", "Ollama"],
+  core: ["Flutter", "Dart", "React", "TypeScript", "JavaScript", "HTML/CSS", "Firebase"],
+  ai: ["Claude Code", "Google Antigravity", "GitHub Copilot", "Google AI Studio", "Local LLMs (Ollama, LM Studio)"],
   tech: ["Mobile Testing (3G/4G/5G)", "ADB Tools", "Qualcomm & MTK Tools", "Android OS", "Unix/Linux", "SQL", "Docker"],
-  soft: ["Problemlösung", "Teamleitung", "Interkulturelle Kommunikation", "Analytisches Denken"]
+  soft: {
+    de: ["Problemlösung", "Teamleitung", "Interkulturelle Kommunikation", "Analytisches Denken"],
+    en: ["Problem Solving", "Team Leadership", "Intercultural Communication", "Analytical Thinking"]
+  }
 };
 
 export const EXPERIENCE_BASE = [
@@ -169,6 +181,7 @@ export const EXPERIENCE_BASE = [
     location_de: "Böblingen, Deutschland",
     location_en: "Böblingen, Germany",
     period: "Feb. 2023 - März 2023",
+    period_en: "Feb. 2023 - Mar. 2023",
     role_de: "Techniker im Testing",
     role_en: "Testing Technician",
     item_key: "momenta"
@@ -178,6 +191,7 @@ export const EXPERIENCE_BASE = [
     location_de: "Kiew, Ukraine",
     location_en: "Kyiv, Ukraine",
     period: "Nov. 2021 - Jan. 2023",
+    period_en: "Nov. 2021 - Jan. 2023",
     role_de: "Teamleiter / Field Test Engineer",
     role_en: "Team Lead / Field Test Engineer",
     item_key: "ts_field_items"
@@ -187,6 +201,7 @@ export const EXPERIENCE_BASE = [
     location_de: "Kiew, Ukraine",
     location_en: "Kyiv, Ukraine",
     period: "Juli 2020 - Nov. 2021",
+    period_en: "Jul. 2020 - Nov. 2021",
     role_de: "Field Test Engineer",
     role_en: "Field Test Engineer",
     item_key: "ts_eng_items"
@@ -196,6 +211,7 @@ export const EXPERIENCE_BASE = [
     location_de: "Ukraine",
     location_en: "Ukraine",
     period: "2011 - 2015",
+    period_en: "2011 - 2015",
     role_de: "Hauptspezialist (Automatisierte Bankensysteme)",
     role_en: "Chief Specialist (Automated Banking Systems)",
     key: "bts"

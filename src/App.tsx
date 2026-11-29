@@ -206,9 +206,16 @@ export default function App() {
                 <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
                   <span className="w-2 h-6 bg-blue-600"></span> {T.sections.intro}
                 </h2>
-                <p className="text-slate-600 font-medium italic leading-relaxed text-sm text-justify">
-                  "{T.profile.description}"
-                </p>
+                <div className="space-y-3 text-slate-600 leading-relaxed text-sm text-justify">
+                  <p>
+                    <span className="font-bold text-slate-900">{T.profile.profileLabel}: </span>
+                    {T.profile.description}
+                  </p>
+                  <p>
+                    <span className="font-bold text-slate-900">{T.profile.goalsLabel}: </span>
+                    {T.profile.goals}
+                  </p>
+                </div>
               </section>
 
               {/* Training Section */}
@@ -260,9 +267,17 @@ export default function App() {
                     </div>
                   </div>
                   <div className="sm:col-span-2">
+                    <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.ai}</h5>
+                    <div className="flex flex-wrap gap-2">
+                      {SKILLS.ai.map(s => (
+                        <span key={s} className="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-mono border border-slate-200 uppercase">{s}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="sm:col-span-2">
                     <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.soft}</h5>
                     <div className="flex flex-wrap gap-2">
-                      {SKILLS.soft.map(s => (
+                      {SKILLS.soft[lang].map(s => (
                         <span key={s} className="px-2 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-100 uppercase">{s}</span>
                       ))}
                     </div>
@@ -279,7 +294,7 @@ export default function App() {
                   {EXPERIENCE_BASE.map((exp, idx) => (
                     <div key={idx} className="relative pl-8 border-l border-slate-100">
                       <div className="absolute -left-[4px] top-0 w-2 h-2 rounded-full bg-slate-300"></div>
-                      <div className="mb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{exp.period}</div>
+                      <div className="mb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{lang === 'de' ? exp.period : exp.period_en}</div>
                       <h4 className="text-lg font-bold leading-tight italic">
                         {lang === 'de' ? (exp.role_de) : (exp.role_en)}
                       </h4>
