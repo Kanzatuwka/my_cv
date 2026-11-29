@@ -52,14 +52,16 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 20,
+    lineHeight: 1.2,
     fontWeight: 'bold',
     color: '#0f172a',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 4,
+    marginBottom: 6,
   },
   title: {
     fontSize: 11,
+    lineHeight: 1.3,
     color: '#2563eb', // blue-600
     fontWeight: 'bold',
     textTransform: 'uppercase',
@@ -291,9 +293,9 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
 
         {/* Work Experience */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{T.sections.experience}</Text>
+          <Text style={styles.sectionTitle} minPresenceAhead={50}>{T.sections.experience}</Text>
           {EXPERIENCE_BASE.map((exp, idx) => (
-            <View key={idx} style={styles.expItem}>
+            <View key={idx} style={styles.expItem} wrap={false}>
               <View style={styles.expHeader}>
                 <Text style={styles.expRole}>{lang === 'de' ? exp.role_de : exp.role_en}</Text>
                 <Text style={styles.expPeriod}>{lang === 'de' ? exp.period : exp.period_en}</Text>
@@ -320,10 +322,10 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         </View>
 
         {/* Traditional Academic Education */}
-        <View style={styles.section}>
+        <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle}>{T.sections.education}</Text>
           {EDUCATION_BASE.filter(e => !e.isQual).map((edu, idx) => (
-            <View key={idx} style={{ marginBottom: 6 }}>
+            <View key={idx} style={{ marginBottom: 6 }} wrap={false}>
               <View style={styles.expHeader}>
                 <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a' }}>
                   {lang === 'de' ? edu.degree_de : edu.degree_en}
