@@ -39,7 +39,7 @@ export const TRANSLATIONS = {
     qual_desc: "Teilnahme an einem intensiven Training im Rahmen des Programms „Moderne Anwendungsentwicklung“ mit Fokus auf praxisorientierte Softwareentwicklung und mobile Systemarchitektur.",
     exp_details: {
       momenta: [
-        "Unterstützung der Validierung komplexer Autopilot-Systeme im Automotive-Umfeld",
+        "Unterstützung der Validierung komplexer Autopilot-Systeme im Rahmen der Entwicklungskooperation mit der Mercedes-Benz Group",
         "Durchführung von Hardware- und Softwaretests unter realen Fahrbedingungen",
         "Beitrag zur frühzeitigen Identifikation kritischer Systemfehler und Stabilitätsprobleme",
         "Zusammenarbeit in internationalen Entwicklungs- und Testumgebungen",
@@ -47,8 +47,8 @@ export const TRANSLATIONS = {
       ],
       bts: "Unterstützung und Wartung von automatisierten Bankensystemen",
       ts_field_items: [
-        "Leitung und Unterstützung von internationalen Testprojekten in mehreren Ländern gleichzeitig",
-        "Erfolgreiche Rekrutierung und Einarbeitung eines neuen lokalen Testteams in Thailand",
+        "Leitung eines Teams (7–10 Mitarbeitende) bei Smartphone-Field-Tests in Mobilfunknetzen internationaler Zielmärkte vor Markteinführung",
+        "Erfolgreiche Rekrutierung und Einarbeitung eines neuen lokalen Field-Test-Teams in Thailand",
         "Durchführung von Schulungen für neue Mitarbeiter zur Verkürzung der Einarbeitungszeit",
         "Verbesserung der Kommunikation zwischen lokalen Testteams und internationalen Stakeholdern",
         "Unterstützung von Smartphone- und Smart-Vehicle-Projekten in 4G-/5G-Testumgebungen",
@@ -110,7 +110,7 @@ export const TRANSLATIONS = {
     qual_desc: "Participation in an intensive training program within the 'Modern Application Development' curriculum, focusing on practice-oriented software development and mobile system architecture.",
     exp_details: {
       momenta: [
-        "Support for the validation of complex autopilot systems in the automotive sector",
+        "Support for the validation of complex autopilot systems within the development collaboration with Mercedes-Benz Group",
         "Execution of hardware and software tests under real-world driving conditions",
         "Contribution to the early identification of critical system errors and stability issues",
         "Collaboration in international development and validation environments",
@@ -118,8 +118,8 @@ export const TRANSLATIONS = {
       ],
       bts: "Support and maintenance of automated banking systems",
       ts_field_items: [
-        "Lead and support international testing projects in multiple countries simultaneously",
-        "Successful recruitment and onboarding of a new local testing team in Thailand",
+        "Led a team of 7–10 engineers in pre-launch smartphone field testing across target-market mobile carrier networks",
+        "Successful recruitment and onboarding of a new local field testing team in Thailand",
         "Execution of training sessions for new employees to accelerate onboarding",
         "Improvement of communication between local testing teams and international stakeholders",
         "Support of smartphone and smart vehicle projects in 4G/5G testing environments",
@@ -165,7 +165,7 @@ export const SKILLS = {
 
 export const EXPERIENCE_BASE = [
   {
-    company: "Momenta",
+    company: "Momenta Europe GmbH",
     location_de: "Böblingen, Deutschland",
     location_en: "Böblingen, Germany",
     period: "Feb. 2023 - März 2023",
@@ -174,18 +174,18 @@ export const EXPERIENCE_BASE = [
     item_key: "momenta"
   },
   {
-    company: "Thundersoft",
-    location_de: "Kiew, Ukraine (Hybrid)",
-    location_en: "Kyiv, Ukraine (Hybrid)",
+    company: "ThunderSoft",
+    location_de: "Kiew, Ukraine",
+    location_en: "Kyiv, Ukraine",
     period: "Nov. 2021 - Jan. 2023",
     role_de: "Teamleiter / Field Test Engineer",
     role_en: "Team Lead / Field Test Engineer",
     item_key: "ts_field_items"
   },
   {
-    company: "Thundersoft",
-    location_de: "Ukraine",
-    location_en: "Ukraine",
+    company: "ThunderSoft",
+    location_de: "Kiew, Ukraine",
+    location_en: "Kyiv, Ukraine",
     period: "Juli 2020 - Nov. 2021",
     role_de: "Field Test Engineer",
     role_en: "Field Test Engineer",
