@@ -17,7 +17,7 @@ export const TRANSLATIONS = {
       title: "Junior Software- & Webentwickler",
       location: "Berlin, Deutschland",
       profileLabel: "Profil",
-      description: "Software- und Webentwickler mit Fokus auf moderne Web- und Cross-Plattform-Technologien (React, TypeScript, Flutter, Dart) sowie fundiertem Hintergrund im Mobile-, Netzwerk- und Automotive-Testing (u. a. 4G/5G, ADAS). Durch meine Erfahrung in der Qualitätssicherung, Log-Analyse und internationalen Teamarbeit entwickle ich wartbare Anwendungen mit besonderem Fokus auf Stabilität, Performance und saubere Architektur. Moderne KI-Werkzeuge (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) setze ich gezielt für schnelleres Prototyping, Debugging und strukturierte Code-Qualität ein.",
+      description: "Software- und Webentwickler mit Fokus auf moderne Cross-Plattform- und Webtechnologien (Flutter, Dart, React, TypeScript, JavaScript) sowie fundiertem Hintergrund im Mobile-, Netzwerk- und Automotive-Testing (u. a. 4G/5G, ADAS). Durch meine Erfahrung in der Qualitätssicherung, Log-Analyse und internationalen Teamarbeit entwickle ich wartbare Anwendungen mit besonderem Fokus auf Stabilität, Performance und saubere Architektur. Moderne KI-Werkzeuge (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) setze ich gezielt für schnelleres Prototyping, Debugging und strukturierte Code-Qualität ein.",
       goalsLabel: "Ziele",
       goals: "Einstieg als Junior Software- oder Webentwickler (auch im Rahmen eines Praktikums) in einem praxisorientierten Team in Deutschland, um produktive Web- und App-Lösungen mitzugestalten, mein Wissen in realen Codebasen zu vertiefen und verlässlich zum Projekterfolg beizutragen.",
       status: "Verfügbar ab sofort"
@@ -92,7 +92,7 @@ export const TRANSLATIONS = {
       title: "Junior Software / Web Developer",
       location: "Berlin, Germany",
       profileLabel: "Profile",
-      description: "Software and web developer focused on modern web and cross-platform technologies (React, TypeScript, Flutter, Dart) with a strong background in mobile, network, and automotive testing (including 4G/5G and ADAS). My experience in quality assurance, log analysis, and international teamwork helps me build maintainable applications with a sharp eye for stability, performance, and clean architecture. I use modern AI tools (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) practically to speed up prototyping, debugging, and code quality.",
+      description: "Software and web developer focused on modern cross-platform and web technologies (Flutter, Dart, React, TypeScript, JavaScript) with a strong background in mobile, network, and automotive testing (including 4G/5G and ADAS). My experience in quality assurance, log analysis, and international teamwork helps me build maintainable applications with a sharp eye for stability, performance, and clean architecture. I use modern AI tools (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) practically to speed up prototyping, debugging, and code quality.",
       goalsLabel: "Goals",
       goals: "Seeking a Junior Software or Web Developer role (or internship) within a hands-on engineering team in Germany to contribute to production web and app solutions, grow within real-world codebases, and deliver dependable results.",
       status: "Available immediately"
