@@ -31,6 +31,7 @@ Font.register({
 const styles = StyleSheet.create({
   page: {
     padding: 35,
+    paddingBottom: 42,
     fontSize: 9.5,
     color: '#1e293b', // slate-800
     fontFamily: 'IBM Plex Sans',
@@ -139,6 +140,8 @@ const styles = StyleSheet.create({
     fontSize: 10,
     fontWeight: 'bold',
     color: '#0f172a',
+    flex: 1,
+    paddingRight: 8,
   },
   expPeriod: {
     fontSize: 8.5,
@@ -267,7 +270,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         </View>
 
         {/* Current Qualification (Latest Highlighted Education) */}
-        <View style={styles.section}>
+        <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle}>{T.sections.qualification}</Text>
           <View style={styles.expItem}>
             <View style={styles.expHeader}>
@@ -278,11 +281,6 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
               <Text style={styles.expCompany}>{EDUCATION_BASE[0].institution}</Text>
               <Text style={styles.expLocation}>Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}</Text>
             </View>
-            {T.qual_desc && (
-              <Text style={[styles.description, { marginTop: 2, marginBottom: 6 }]}>
-                {T.qual_desc}
-              </Text>
-            )}
             <View style={styles.bulletList}>
               {T.qual_items.map((item, i) => (
                 <Text key={i} style={styles.bulletItem}>• {item}</Text>
@@ -327,7 +325,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
           {EDUCATION_BASE.filter(e => !e.isQual).map((edu, idx) => (
             <View key={idx} style={{ marginBottom: 6 }} wrap={false}>
               <View style={styles.expHeader}>
-                <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a' }}>
+                <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a', flex: 1, paddingRight: 8 }}>
                   {lang === 'de' ? edu.degree_de : edu.degree_en}
                 </Text>
                 <Text style={styles.expPeriod}>{edu.period}</Text>
@@ -337,7 +335,52 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
           ))}
         </View>
 
-        <Text style={styles.footer}>
+        {/* Further Training & Projects (Keyword Focus) */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle} minPresenceAhead={60}>{T.sections.keywordTrainingProjects}</Text>
+
+          <View style={styles.expItem} wrap={false}>
+            <View style={styles.expHeader}>
+              <Text style={styles.expRole}>{T.keyword_training.title}</Text>
+              <Text style={styles.expPeriod}>{T.keyword_training.period}</Text>
+            </View>
+            <View style={styles.expSubHeader}>
+              <Text style={styles.expCompany}>{T.keyword_training.institution}</Text>
+              <Text style={styles.expLocation}>{T.keyword_training.location}</Text>
+            </View>
+            <View style={styles.bulletList}>
+              {T.keyword_training.items.map((item, idx) => (
+                <Text key={idx} style={styles.bulletItem}>
+                  • <Text style={styles.skillLabel}>{item.label}: </Text>
+                  {item.text}
+                </Text>
+              ))}
+            </View>
+          </View>
+
+          <View style={{ marginTop: 4 }}>
+            <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a', marginBottom: 4 }}>
+              {T.projects_header}:
+            </Text>
+            <View style={styles.bulletList}>
+              {T.projects.map((proj, idx) => (
+                <View key={idx} style={{ marginBottom: 6 }} wrap={false}>
+                  <Text style={styles.bulletItem}>
+                    • <Text style={styles.skillLabel}>{proj.name} ({proj.subtitle}): </Text>
+                    {proj.description}{' '}
+                    <Text style={styles.skillLabel}>GitHub: </Text>
+                    <Link style={styles.contactLink} src={proj.githubUrl}>{proj.githubLabel}</Link>
+                    {' | '}
+                    <Text style={styles.skillLabel}>Demo: </Text>
+                    <Link style={styles.contactLink} src={proj.demoUrl}>{proj.demoLabel}</Link>
+                  </Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        </View>
+
+        <Text style={styles.footer} fixed>
           {T.footer.replace('{url}', 'kanzatuwka.github.io')}
         </Text>
       </Page>

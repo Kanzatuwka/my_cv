@@ -5,11 +5,27 @@
 
 export type Language = 'de' | 'en';
 
+export interface KeywordItem {
+  label: string;
+  text: string;
+}
+
+export interface ProjectItem {
+  name: string;
+  subtitle: string;
+  description: string;
+  githubLabel: string;
+  githubUrl: string;
+  demoLabel: string;
+  demoUrl: string;
+}
+
 export const TRANSLATIONS = {
   de: {
     nav: {
       experience: "Erfahrung",
       skills: "Skills",
+      projects: "Projekte",
       share: "Share"
     },
     profile: {
@@ -17,9 +33,9 @@ export const TRANSLATIONS = {
       title: "Junior Software- & Webentwickler",
       location: "Berlin, Deutschland",
       profileLabel: "Profil",
-      description: "Software- und Webentwickler mit Fokus auf moderne Cross-Plattform- und Webtechnologien (Flutter, Dart, React, TypeScript, JavaScript) sowie fundiertem Hintergrund im Mobile-, Netzwerk- und Automotive-Testing (u. a. 4G/5G, ADAS). Durch meine Erfahrung in der Qualitätssicherung, Log-Analyse und internationalen Teamarbeit entwickle ich wartbare Anwendungen mit besonderem Fokus auf Stabilität, Performance und saubere Architektur. Moderne KI-Werkzeuge (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) setze ich gezielt für schnelleres Prototyping, Debugging und strukturierte Code-Qualität ein.",
+      description: "Software- und Webentwickler mit Fokus auf moderne Cross-Plattform- und Webtechnologien (Flutter, Dart, React, TypeScript, JavaScript) sowie fundiertem Hintergrund im Mobile-, Netzwerk- und Automotive-Testing (u. a. 4G/5G, ADAS). Durch meine Erfahrung in der Qualitätssicherung, Log-Analyse und internationalen Teamarbeit entwickle ich wartbare Anwendungen mit besonderem Fokus auf Stabilität, Performance und saubere Architektur. Moderne KI-Werkzeuge (Claude Code / Claude CLI, Gemini CLI, Google Antigravity, GitHub Copilot, Google AI Studio) setze ich gezielt für schnelleres Prototyping, Debugging und strukturierte Code-Qualität ein.",
       goalsLabel: "Ziele",
-      goals: "Einstieg als Junior Software- oder Webentwickler (auch im Rahmen eines Praktikums) in einem praxisorientierten Team in Deutschland, um produktive Web- und App-Lösungen mitzugestalten, mein Wissen in realen Codebasen zu vertiefen und verlässlich zum Projekterfolg beizutragen.",
+      goals: "Einstieg als Junior Software- oder Webentwickler (auch im Rahmen eines Praktikums oder Werkstudenten-/Junior-Modells) in einem praxisorientierten Team in Deutschland, um produktive Web- und App-Lösungen mitzugestalten, mein Wissen in realen Codebasen zu vertiefen und verlässlich zum Projekterfolg beizutragen.",
       status: "Verfügbar ab sofort"
     },
     sections: {
@@ -27,7 +43,8 @@ export const TRANSLATIONS = {
       qualification: "Aktuelle Qualifikation",
       techProfile: "Technisches Profil",
       experience: "Berufserfahrung",
-      education: "Akademische Ausbildung"
+      education: "Akademische Ausbildung",
+      keywordTrainingProjects: "Weiterbildung & Projekte (Keywordfokus)"
     },
     contact: "Kontakt",
     download: "PDF Herunterladen",
@@ -38,8 +55,7 @@ export const TRANSLATIONS = {
       modalDesc: "Scannen Sie diesen Code, um mein Profil mobil zu öffnen.",
       close: "Schließen"
     },
-    footer: "Digitale Version verfügbar auf {url} • Aktualisiert: Mai 2026",
-    qual_desc: "Teilnahme an einem intensiven Training im Rahmen des Programms „Moderne Anwendungsentwicklung“ mit Fokus auf praxisorientierte Softwareentwicklung und mobile Systemarchitektur.",
+    footer: "Digitale Version verfügbar auf {url} • Aktualisiert: Dezember 2026",
     exp_details: {
       momenta: [
         "Unterstützung der Validierung komplexer Autopilot-Systeme im Rahmen der Entwicklungskooperation mit der Mercedes-Benz Group",
@@ -67,24 +83,64 @@ export const TRANSLATIONS = {
       ]
     },
     qual_items: [
-      "Aufbau fundierter Programmierkenntnisse in Dart sowie Anwendung in realen Entwicklungsprojekten.",
-      "Vertiefte Erfahrung in der Entwicklung plattformübergreifender Anwendungen mit dem Flutter-Framework (Mobile, Web und Desktop).",
-      "Einsatz moderner KI-gestützter Entwicklungswerkzeuge zur Optimierung von Softwarearchitektur, Debugging und Implementierung (darunter: Claude Code, Gemini CLI, Google AI Studio).",
-      "Entwicklung und Umsetzung von 2 eigenständigen Softwareprojekten, inklusive Konzeption, Implementierung und funktionaler Prototypen.",
-      "Anwendung KI-gestützter Workflows zur Beschleunigung von Entwicklungsprozessen und Verbesserung der Codequalität.",
-      "Kontinuierliche Weiterentwicklung der Projekte mit Fokus auf Skalierbarkeit, Erweiterbarkeit und Produktreife."
+      "Praxisorientiertes Training im Programm „Moderne Anwendungsentwicklung“ mit Fokus auf Web- und Mobile-Architekturen sowie saubere Code-Struktur",
+      "Umsetzung von Web- und Cross-Plattform-Anwendungen mit Flutter / Dart sowie React / TypeScript inklusive Anbindung an Cloud-Services (Firebase, Supabase)",
+      "Entwicklung des Abschlussprojekts „Komora“ (E-Commerce-Plattform mit CMS, Admin-Bereich, Mehrsprachigkeit und Rollenlogik) sowie Aufbau eigener Anwendungen (u. a. „My Book Shelly“)",
+      "Einsatz moderner KI-Entwicklungswerkzeuge für Prototyping, Refactoring und Debugging mit systematischer Code-Prüfung und Qualitätskontrolle"
     ],
     skill_headers: {
       core: "Programmierung",
       ai: "AI & Tooling",
       mobile: "Mobile, Testing & Systeme",
       soft: "Expertise & Soft Skills"
-    }
+    },
+    keyword_training: {
+      title: "Weiterbildung Mobile App Entwickler / Moderne Anwendungsentwicklung",
+      institution: "App Akademie GmbH Berlin",
+      period: "Nov. 2025 – Apr. 2026",
+      location: "Berlin, Deutschland",
+      items: [
+        {
+          label: "Frontend & Mobile",
+          text: "Flutter (Mobile & Web), Dart (Null Safety, asynchrone Programmierung, pub.dev), React, TypeScript, JavaScript, HTML5/CSS3, Tailwind CSS, responsive UI-Layouts, Navigation, Lokalisierung (flutter_localizations, intl, i18next)"
+        },
+        {
+          label: "State Management, Backend & Daten",
+          text: "Provider, Riverpod, BLoC; REST-APIs; Firebase (Auth, Firestore, Storage, Security Rules); Supabase (PostgreSQL, Auth, Storage); relationale Datenbanken (PostgreSQL, MySQL)"
+        },
+        {
+          label: "Qualität, Deployment & KI-Workflows",
+          text: "Debugging, Testen, Build & Deployment (Android/iOS, Docker); KI-gestützte Workflows (Claude Code, Claude CLI, Gemini CLI, Google Antigravity, GitHub Copilot, Google AI Studio, Ollama, LM Studio, Prompt-Design / Context-Engineering) zur Beschleunigung von Entwicklung, Refactoring und Code-Review mit manueller Qualitätskontrolle"
+        }
+      ] as KeywordItem[]
+    },
+    projects_header: "Ausgewählte Projekte",
+    projects: [
+      {
+        name: "Komora",
+        subtitle: "Abschlussprojekt Weiterbildung",
+        description: "E-Commerce- und Content-Plattform (React 19, TypeScript, Vite, Tailwind CSS, Firebase, TipTap, Recharts, Brevo) mit Produktkatalog, Warenkorb, Checkout, Admin-CMS, Rollen-/Rechteverwaltung, Mehrsprachigkeit (DE/EN/UK) und Währungsumrechnung.",
+        githubLabel: "github.com/Kanzatuwka/komora",
+        githubUrl: "https://github.com/Kanzatuwka/komora",
+        demoLabel: "komora.mikesmarthome.de",
+        demoUrl: "https://komora.mikesmarthome.de"
+      },
+      {
+        name: "My Book Shelly",
+        subtitle: "Eigenständiges Flutter-Projekt, ab 2025",
+        description: "Cross-Plattform-Bücherverwaltung (Flutter, Supabase, Provider, local_auth, flutter_secure_storage, mobile_scanner, Docker) mit Rollenmodell (Admin/User), Ausleih-Historie, ISBN-Suche über Open Library API, lokalem Caching und Behebung von UI-/Layout-Problemen (RenderFlex).",
+        githubLabel: "github.com/Kanzatuwka/My_Books_Shelfy",
+        githubUrl: "https://github.com/Kanzatuwka/My_Books_Shelfy",
+        demoLabel: "bookshelf.mikesmarthome.de",
+        demoUrl: "https://bookshelf.mikesmarthome.de"
+      }
+    ] as ProjectItem[]
   },
   en: {
     nav: {
       experience: "Experience",
       skills: "Skills",
+      projects: "Projects",
       share: "Share"
     },
     profile: {
@@ -92,9 +148,9 @@ export const TRANSLATIONS = {
       title: "Junior Software / Web Developer",
       location: "Berlin, Germany",
       profileLabel: "Profile",
-      description: "Software and web developer focused on modern cross-platform and web technologies (Flutter, Dart, React, TypeScript, JavaScript) with a strong background in mobile, network, and automotive testing (including 4G/5G and ADAS). My experience in quality assurance, log analysis, and international teamwork helps me build maintainable applications with a sharp eye for stability, performance, and clean architecture. I use modern AI tools (Claude Code, Google Antigravity, GitHub Copilot, Google AI Studio) practically to speed up prototyping, debugging, and code quality.",
+      description: "Software and web developer focused on modern cross-platform and web technologies (Flutter, Dart, React, TypeScript, JavaScript) with a strong background in mobile, network, and automotive testing (including 4G/5G and ADAS). My experience in quality assurance, log analysis, and international teamwork helps me build maintainable applications with a sharp eye for stability, performance, and clean architecture. I use modern AI tools (Claude Code / Claude CLI, Gemini CLI, Google Antigravity, GitHub Copilot, Google AI Studio) practically to speed up prototyping, debugging, and structured code quality.",
       goalsLabel: "Goals",
-      goals: "Seeking a Junior Software or Web Developer role (or internship) within a hands-on engineering team in Germany to contribute to production web and app solutions, grow within real-world codebases, and deliver dependable results.",
+      goals: "Seeking a Junior Software or Web Developer role (including internship or working student/junior model) within a hands-on engineering team in Germany to contribute to production web and app solutions, grow within real-world codebases, and deliver dependable results.",
       status: "Available immediately"
     },
     sections: {
@@ -102,7 +158,8 @@ export const TRANSLATIONS = {
       qualification: "Current Qualification",
       techProfile: "Technical Profile",
       experience: "Work Experience",
-      education: "Academic Education"
+      education: "Academic Education",
+      keywordTrainingProjects: "Further Training & Projects (Keyword Focus)"
     },
     contact: "Contact",
     download: "Download PDF",
@@ -113,8 +170,7 @@ export const TRANSLATIONS = {
       modalDesc: "Scan this code to open my profile on your mobile device.",
       close: "Close"
     },
-    footer: "Digital version available at {url} • Updated: May 2026",
-    qual_desc: "Participation in an intensive training program within the 'Modern Application Development' curriculum, focusing on practice-oriented software development and mobile system architecture.",
+    footer: "Digital version available at {url} • Updated: December 2026",
     exp_details: {
       momenta: [
         "Support for the validation of complex autopilot systems within the development collaboration with Mercedes-Benz Group",
@@ -142,19 +198,58 @@ export const TRANSLATIONS = {
       ]
     },
     qual_items: [
-      "Development of solid programming skills in Dart and their application in real-world development projects.",
-      "Deepened experience in developing cross-platform applications with the Flutter framework (Mobile, Web, and Desktop).",
-      "Utilization of modern AI-assisted development tools to optimize software architecture, debugging, and implementation (including: Claude Code, Gemini CLI, Google AI Studio).",
-      "Development and implementation of 2 independent software projects, including conceptualization, implementation, and functional prototypes.",
-      "Application of AI-assisted workflows to accelerate development processes and enhance code quality.",
-      "Continuous further development of the projects with a focus on scalability, extensibility, and product readiness."
+      "Practice-oriented training in the 'Modern Application Development' program focusing on web and mobile architectures as well as clean code structure",
+      "Implementation of web and cross-platform applications with Flutter / Dart and React / TypeScript including integration with cloud services (Firebase, Supabase)",
+      "Development of the capstone project 'Komora' (e-commerce platform with CMS, admin panel, multilingual support, and role logic) as well as building personal applications (including 'My Book Shelly')",
+      "Use of modern AI development tools for prototyping, refactoring, and debugging with systematic code review and quality control"
     ],
     skill_headers: {
       core: "Programming",
       ai: "AI & Tooling",
       mobile: "Mobile, Testing & Systems",
       soft: "Expertise & Soft Skills"
-    }
+    },
+    keyword_training: {
+      title: "Professional Training Mobile App Developer / Modern Application Development",
+      institution: "App Akademie GmbH Berlin",
+      period: "Nov. 2025 – Apr. 2026",
+      location: "Berlin, Germany",
+      items: [
+        {
+          label: "Frontend & Mobile",
+          text: "Flutter (Mobile & Web), Dart (Null Safety, asynchronous programming, pub.dev), React, TypeScript, JavaScript, HTML5/CSS3, Tailwind CSS, responsive UI layouts, navigation, localization (flutter_localizations, intl, i18next)"
+        },
+        {
+          label: "State Management, Backend & Data",
+          text: "Provider, Riverpod, BLoC; REST APIs; Firebase (Auth, Firestore, Storage, Security Rules); Supabase (PostgreSQL, Auth, Storage); relational databases (PostgreSQL, MySQL)"
+        },
+        {
+          label: "Quality, Deployment & AI Workflows",
+          text: "Debugging, testing, build & deployment (Android/iOS, Docker); AI-assisted workflows (Claude Code, Claude CLI, Gemini CLI, Google Antigravity, GitHub Copilot, Google AI Studio, Ollama, LM Studio, prompt design / context engineering) to accelerate development, refactoring, and code review with manual quality control"
+        }
+      ] as KeywordItem[]
+    },
+    projects_header: "Selected Projects",
+    projects: [
+      {
+        name: "Komora",
+        subtitle: "Training Capstone Project",
+        description: "E-commerce and content platform (React 19, TypeScript, Vite, Tailwind CSS, Firebase, TipTap, Recharts, Brevo) featuring product catalog, shopping cart, checkout, admin CMS, role/permission management, multilingual support (DE/EN/UK), and currency conversion.",
+        githubLabel: "github.com/Kanzatuwka/komora",
+        githubUrl: "https://github.com/Kanzatuwka/komora",
+        demoLabel: "komora.mikesmarthome.de",
+        demoUrl: "https://komora.mikesmarthome.de"
+      },
+      {
+        name: "My Book Shelly",
+        subtitle: "Independent Flutter Project, since 2025",
+        description: "Cross-platform book management app (Flutter, Supabase, Provider, local_auth, flutter_secure_storage, mobile_scanner, Docker) with role model (Admin/User), lending history, ISBN lookup via Open Library API, local caching, and UI/layout fixes (RenderFlex).",
+        githubLabel: "github.com/Kanzatuwka/My_Books_Shelfy",
+        githubUrl: "https://github.com/Kanzatuwka/My_Books_Shelfy",
+        demoLabel: "bookshelf.mikesmarthome.de",
+        demoUrl: "https://bookshelf.mikesmarthome.de"
+      }
+    ] as ProjectItem[]
   }
 };
 
@@ -166,9 +261,9 @@ export const PROFILE = {
 };
 
 export const SKILLS = {
-  core: ["Flutter", "Dart", "React", "TypeScript", "JavaScript", "HTML/CSS", "Firebase"],
-  ai: ["Claude Code", "Google Antigravity", "GitHub Copilot", "Google AI Studio", "Local LLMs (Ollama, LM Studio)"],
-  tech: ["Mobile Testing (3G/4G/5G)", "ADB Tools", "Qualcomm & MTK Tools", "Android OS", "Unix/Linux", "SQL", "Docker"],
+  core: ["Flutter", "Dart", "React", "TypeScript", "JavaScript", "HTML5/CSS3", "Tailwind CSS", "Firebase", "Supabase"],
+  ai: ["Claude Code", "Claude CLI", "Gemini CLI", "Google Antigravity", "GitHub Copilot", "Google AI Studio", "Local LLMs (Ollama, LM Studio)"],
+  tech: ["Mobile Testing (3G/4G/5G)", "ADB Tools", "Qualcomm & MTK Tools", "Android OS", "Unix/Linux", "SQL (PostgreSQL, MySQL)", "Docker"],
   soft: {
     de: ["Problemlösung", "Teamleitung", "Interkulturelle Kommunikation", "Analytisches Denken"],
     en: ["Problem Solving", "Team Leadership", "Intercultural Communication", "Analytical Thinking"]
@@ -180,8 +275,8 @@ export const EXPERIENCE_BASE = [
     company: "Momenta Europe GmbH",
     location_de: "Böblingen, Deutschland",
     location_en: "Böblingen, Germany",
-    period: "Feb. 2023 - März 2023",
-    period_en: "Feb. 2023 - Mar. 2023",
+    period: "Feb. 2023 – März 2023",
+    period_en: "Feb. 2023 – Mar. 2023",
     role_de: "Techniker im Testing",
     role_en: "Testing Technician",
     item_key: "momenta"
@@ -190,8 +285,8 @@ export const EXPERIENCE_BASE = [
     company: "ThunderSoft",
     location_de: "Kiew, Ukraine",
     location_en: "Kyiv, Ukraine",
-    period: "Nov. 2021 - Jan. 2023",
-    period_en: "Nov. 2021 - Jan. 2023",
+    period: "Nov. 2021 – Jan. 2023",
+    period_en: "Nov. 2021 – Jan. 2023",
     role_de: "Teamleiter / Field Test Engineer",
     role_en: "Team Lead / Field Test Engineer",
     item_key: "ts_field_items"
@@ -200,8 +295,8 @@ export const EXPERIENCE_BASE = [
     company: "ThunderSoft",
     location_de: "Kiew, Ukraine",
     location_en: "Kyiv, Ukraine",
-    period: "Juli 2020 - Nov. 2021",
-    period_en: "Jul. 2020 - Nov. 2021",
+    period: "Juli 2020 – Nov. 2021",
+    period_en: "Jul. 2020 – Nov. 2021",
     role_de: "Field Test Engineer",
     role_en: "Field Test Engineer",
     item_key: "ts_eng_items"
@@ -210,8 +305,8 @@ export const EXPERIENCE_BASE = [
     company: "PJSC BTA BANK",
     location_de: "Ukraine",
     location_en: "Ukraine",
-    period: "2011 - 2015",
-    period_en: "2011 - 2015",
+    period: "2011 – 2015",
+    period_en: "2011 – 2015",
     role_de: "Hauptspezialist (Automatisierte Bankensysteme)",
     role_en: "Chief Specialist (Automated Banking Systems)",
     key: "bts"
@@ -223,8 +318,8 @@ export const EDUCATION_BASE = [
     degree_de: "Weiterbildung Mobile App Entwickler",
     degree_en: "Professional Training Mobile App Developer",
     institution: "App Akademie GmbH Berlin",
-    period: "Nov. 2025 - Apr. 2026",
-    period_en: "Nov. 2025 - Apr. 2026",
+    period: "Nov. 2025 – Apr. 2026",
+    period_en: "Nov. 2025 – Apr. 2026",
     status_de: "Abgeschlossen",
     status_en: "Completed",
     isQual: true
@@ -233,27 +328,27 @@ export const EDUCATION_BASE = [
     degree_de: "Master of Science (M.Sc.) in Computer-Anwendungstechnologie",
     degree_en: "Master of Science (M.Sc.) in Computer Application Technology",
     institution: "Lanzhou Transportation University",
-    period: "2015 - 2019"
+    period: "2015 – 2019"
   },
   {
     degree_de: "Diplom-Spezialist in Informationstechnologie-Design",
     degree_en: "Specialist Degree in Information Technology Design",
     institution: "Kremenchuk University of Economics, Information Technology and Management",
-    period: "2004 - 2010"
+    period: "2004 – 2010"
   }
 ];
 
 export const LANGUAGES_DATA = {
   de: [
-    { lang: "Deutsch", level: "B2 (Zertifiziert 2025)" },
-    { lang: "Englisch", level: "B2 (Obere Mittelstufe)" },
+    { lang: "Deutsch", level: "B2, zertifiziert 2025" },
+    { lang: "Englisch", level: "B2, obere Mittelstufe" },
     { lang: "Ukrainisch", level: "Muttersprache" },
     { lang: "Russisch", level: "Muttersprache" },
     { lang: "Chinesisch", level: "Mittelstufe" }
   ],
   en: [
-    { lang: "German", level: "B2 (Certified 2025)" },
-    { lang: "English", level: "B2 (Upper Intermediate)" },
+    { lang: "German", level: "B2, certified 2025" },
+    { lang: "English", level: "B2, upper intermediate" },
     { lang: "Ukrainian", level: "Native" },
     { lang: "Russian", level: "Native" },
     { lang: "Chinese", level: "Intermediate" }
