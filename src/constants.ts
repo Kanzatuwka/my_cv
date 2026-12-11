@@ -44,7 +44,7 @@ export const TRANSLATIONS = {
       techProfile: "Technisches Profil",
       experience: "Berufserfahrung",
       education: "Akademische Ausbildung",
-      keywordTrainingProjects: "Weiterbildung & Projekte (Keywordfokus)"
+      keywordTrainingProjects: "Weiterbildung & Projekte"
     },
     contact: "Kontakt",
     download: "PDF Herunterladen",
@@ -159,7 +159,7 @@ export const TRANSLATIONS = {
       techProfile: "Technical Profile",
       experience: "Work Experience",
       education: "Academic Education",
-      keywordTrainingProjects: "Further Training & Projects (Keyword Focus)"
+      keywordTrainingProjects: "Further Training & Projects"
     },
     contact: "Contact",
     download: "Download PDF",
