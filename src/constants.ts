@@ -127,7 +127,7 @@ export const TRANSLATIONS = {
       },
       {
         name: "My Book Shelly",
-        subtitle: "Eigenständiges Flutter-Projekt, ab 2025",
+        subtitle: "Eigenständiges Flutter-Projekt, vor Weiterbildung",
         description: "Cross-Plattform-Bücherverwaltung (Flutter, Supabase, Provider, local_auth, flutter_secure_storage, mobile_scanner, Docker) mit Rollenmodell (Admin/User), Ausleih-Historie, ISBN-Suche über Open Library API, lokalem Caching und Behebung von UI-/Layout-Problemen (RenderFlex).",
         githubLabel: "github.com/Kanzatuwka/My_Books_Shelfy",
         githubUrl: "https://github.com/Kanzatuwka/My_Books_Shelfy",
@@ -242,7 +242,7 @@ export const TRANSLATIONS = {
       },
       {
         name: "My Book Shelly",
-        subtitle: "Independent Flutter Project, since 2025",
+        subtitle: "Independent Flutter Project, prior to training",
         description: "Cross-platform book management app (Flutter, Supabase, Provider, local_auth, flutter_secure_storage, mobile_scanner, Docker) with role model (Admin/User), lending history, ISBN lookup via Open Library API, local caching, and UI/layout fixes (RenderFlex).",
         githubLabel: "github.com/Kanzatuwka/My_Books_Shelfy",
         githubUrl: "https://github.com/Kanzatuwka/My_Books_Shelfy",
