@@ -30,21 +30,22 @@ Font.register({
 // No complex nested sidebars or floated grids, which can cause parsers to read lines out of order.
 const styles = StyleSheet.create({
   page: {
-    padding: 35,
-    paddingBottom: 42,
-    fontSize: 9.5,
+    paddingTop: 26,
+    paddingBottom: 32,
+    paddingHorizontal: 28,
+    fontSize: 8.5,
     color: '#1e293b', // slate-800
     fontFamily: 'IBM Plex Sans',
-    lineHeight: 1.45,
+    lineHeight: 1.32,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 16,
+    marginBottom: 9,
     borderBottomWidth: 1.5,
     borderBottomColor: '#0f172a', // deep navy accent
-    paddingBottom: 10,
+    paddingBottom: 7,
   },
   headerTextContainer: {
     flexDirection: 'column',
@@ -52,33 +53,33 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    fontSize: 20,
-    lineHeight: 1.2,
+    fontSize: 17,
+    lineHeight: 1.15,
     fontWeight: 'bold',
     color: '#0f172a',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 6,
+    marginBottom: 3,
   },
   title: {
-    fontSize: 11,
-    lineHeight: 1.3,
+    fontSize: 9.5,
+    lineHeight: 1.2,
     color: '#2563eb', // blue-600
     fontWeight: 'bold',
     textTransform: 'uppercase',
-    letterSpacing: 1,
+    letterSpacing: 0.8,
   },
   contactContainer: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'flex-start',
-    marginTop: 6,
-    gap: 6,
-    fontSize: 8.5,
+    marginTop: 4,
+    gap: 5,
+    fontSize: 8,
     color: '#475569',
   },
   contactItem: {
-    fontSize: 8.5,
+    fontSize: 8,
   },
   bulletDivider: {
     color: '#cbd5e1',
@@ -88,36 +89,37 @@ const styles = StyleSheet.create({
     textDecoration: 'none',
   },
   photo: {
-    width: 65,
-    height: 80,
+    width: 52,
+    height: 64,
     borderRadius: 4,
-    borderWidth: 1.25,
+    borderWidth: 1,
     borderColor: '#cbd5e1',
-    marginLeft: 15,
+    marginLeft: 12,
   },
   section: {
-    marginBottom: 14,
+    marginBottom: 8,
   },
   sectionTitle: {
-    fontSize: 11,
+    fontSize: 9.8,
     fontWeight: 'bold',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     borderBottomColor: '#cbd5e1',
     borderBottomWidth: 1,
-    marginBottom: 8,
+    marginBottom: 4.5,
     paddingBottom: 2,
     color: '#0f172a',
   },
   description: {
-    fontSize: 9,
-    lineHeight: 1.4,
+    fontSize: 8.2,
+    lineHeight: 1.32,
     color: '#334155',
   },
   // Skill structures made extremely simple and parsable
   skillLine: {
-    marginBottom: 5,
-    fontSize: 9,
+    marginBottom: 2.5,
+    fontSize: 8.2,
+    lineHeight: 1.3,
   },
   skillLabel: {
     fontWeight: 'bold',
@@ -128,61 +130,64 @@ const styles = StyleSheet.create({
   },
   // Experience item structures
   expItem: {
-    marginBottom: 10,
+    marginBottom: 6.5,
   },
   expHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
-    marginBottom: 2,
+    marginBottom: 1.5,
   },
   expRole: {
-    fontSize: 10,
+    fontSize: 9.2,
     fontWeight: 'bold',
     color: '#0f172a',
     flex: 1,
     paddingRight: 8,
   },
   expPeriod: {
-    fontSize: 8.5,
+    fontSize: 8,
     fontWeight: 'bold',
     color: '#475569',
   },
   expSubHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    fontSize: 9,
+    alignItems: 'flex-start',
+    fontSize: 8.4,
     color: '#2563eb',
-    marginBottom: 3,
+    marginBottom: 2,
   },
   expCompany: {
     fontWeight: 'bold',
+    flex: 1,
+    paddingRight: 8,
   },
   expLocation: {
     color: '#64748b',
-    fontSize: 8.5,
+    fontSize: 8,
   },
   bulletList: {
-    marginTop: 2,
-    marginLeft: 10,
+    marginTop: 1,
+    marginLeft: 8,
   },
   bulletItem: {
-    fontSize: 8.5,
+    fontSize: 8,
     color: '#475569',
-    marginBottom: 2.5,
-    lineHeight: 1.35,
+    marginBottom: 1.5,
+    lineHeight: 1.28,
   },
   footer: {
     position: 'absolute',
-    bottom: 20,
-    left: 35,
-    right: 35,
+    bottom: 14,
+    left: 28,
+    right: 28,
     textAlign: 'center',
-    fontSize: 7.5,
+    fontSize: 7,
     color: '#94a3b8',
     borderTopWidth: 0.5,
     borderTopColor: '#e2e8f0',
-    paddingTop: 5,
+    paddingTop: 4,
   }
 });
 
@@ -291,15 +296,19 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
 
         {/* Work Experience */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle} minPresenceAhead={50}>{T.sections.experience}</Text>
           {EXPERIENCE_BASE.map((exp, idx) => (
             <View key={idx} style={styles.expItem} wrap={false}>
+              {idx === 0 && (
+                <Text style={styles.sectionTitle}>{T.sections.experience}</Text>
+              )}
               <View style={styles.expHeader}>
                 <Text style={styles.expRole}>{lang === 'de' ? exp.role_de : exp.role_en}</Text>
                 <Text style={styles.expPeriod}>{lang === 'de' ? exp.period : exp.period_en}</Text>
               </View>
               <View style={styles.expSubHeader}>
-                <Text style={styles.expCompany}>{exp.company}</Text>
+                <Text style={styles.expCompany}>
+                  {lang === 'de' ? ((exp as any).company_de || exp.company) : ((exp as any).company_en || exp.company)}
+                </Text>
                 <Text style={styles.expLocation}>{lang === 'de' ? exp.location_de : exp.location_en}</Text>
               </View>
               
@@ -323,23 +332,22 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle}>{T.sections.education}</Text>
           {EDUCATION_BASE.filter(e => !e.isQual).map((edu, idx) => (
-            <View key={idx} style={{ marginBottom: 6 }} wrap={false}>
+            <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
               <View style={styles.expHeader}>
-                <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a', flex: 1, paddingRight: 8 }}>
+                <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', flex: 1, paddingRight: 8 }}>
                   {lang === 'de' ? edu.degree_de : edu.degree_en}
                 </Text>
                 <Text style={styles.expPeriod}>{edu.period}</Text>
               </View>
-              <Text style={{ fontSize: 8.5, color: '#2563eb', fontWeight: 'bold' }}>{edu.institution}</Text>
+              <Text style={{ fontSize: 8, color: '#2563eb', fontWeight: 'bold' }}>{edu.institution}</Text>
             </View>
           ))}
         </View>
 
         {/* Further Training & Projects (Keyword Focus) */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle} minPresenceAhead={60}>{T.sections.keywordTrainingProjects}</Text>
-
           <View style={styles.expItem} wrap={false}>
+            <Text style={styles.sectionTitle}>{T.sections.keywordTrainingProjects}</Text>
             <View style={styles.expHeader}>
               <Text style={styles.expRole}>{T.keyword_training.title}</Text>
               <Text style={styles.expPeriod}>{T.keyword_training.period}</Text>
@@ -358,13 +366,15 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
             </View>
           </View>
 
-          <View style={{ marginTop: 4 }}>
-            <Text style={{ fontSize: 9.5, fontWeight: 'bold', color: '#0f172a', marginBottom: 4 }}>
-              {T.projects_header}:
-            </Text>
+          <View style={{ marginTop: 2 }}>
             <View style={styles.bulletList}>
               {T.projects.map((proj, idx) => (
-                <View key={idx} style={{ marginBottom: 6 }} wrap={false}>
+                <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
+                  {idx === 0 && (
+                    <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', marginBottom: 3, marginLeft: -8 }}>
+                      {T.projects_header}:
+                    </Text>
+                  )}
                   <Text style={styles.bulletItem}>
                     • <Text style={styles.skillLabel}>{proj.name} ({proj.subtitle}): </Text>
                     {proj.description}{' '}

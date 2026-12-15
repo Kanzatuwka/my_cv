@@ -295,7 +295,9 @@ export default function App() {
                       <h4 className="text-lg font-bold leading-tight italic">
                         {lang === 'de' ? (exp.role_de) : (exp.role_en)}
                       </h4>
-                      <p className="text-sm font-medium text-blue-600 mb-3">{exp.company}, {lang === 'de' ? exp.location_de : exp.location_en}</p>
+                      <p className="text-sm font-medium text-blue-600 mb-3">
+                        {lang === 'de' ? ((exp as any).company_de || exp.company) : ((exp as any).company_en || exp.company)}, {lang === 'de' ? exp.location_de : exp.location_en}
+                      </p>
                       {exp.item_key && (
                         <ul className="text-xs text-slate-500 space-y-1 ml-4 list-disc">
                           {(T.exp_details as any)[exp.item_key].map((item: string, i: number) => <li key={i}>{item}</li>)}

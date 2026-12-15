@@ -58,10 +58,13 @@ export const TRANSLATIONS = {
     footer: "Digitale Version verfügbar auf {url} • Aktualisiert: Dezember 2026",
     exp_details: {
       momenta: [
-        "Unterstützung der Validierung komplexer Autopilot-Systeme im Rahmen der Entwicklungskooperation mit der Mercedes-Benz Group",
-        "Durchführung von Hardware- und Softwaretests unter realen Fahrbedingungen",
-        "Beitrag zur frühzeitigen Identifikation kritischer Systemfehler und Stabilitätsprobleme",
-        "Zusammenarbeit in internationalen Entwicklungs- und Testumgebungen",
+        "Projekt: Testing der Momenta Autopilot Software an Mercedes-Benz Fahrzeugen",
+        "Testing und Validierung komplexer Autopilot-Systeme im Automotive-Umfeld",
+        "Durchführung von Hardware- und Softwaretests als Co-Driver / Safety unter realen Fahrbedingungen: Autobahn und Stadt",
+        "Proaktive Identifikation von Systemfehlern und Stabilitätsproblemen",
+        "Testdatenmanagement und Übermittlung an internationale Entwicklerteams",
+        "First-Level-Analyse, Issue Cases und Testberichte für weitere Ursachenanalysen",
+        "Arbeit mit Datenanalyse-Framework für ADAS-Funktionsentwicklung",
         "Erfahrung mit sicherheitskritischen Testprozessen im Bereich autonomes Fahren und ADAS-Technologien"
       ],
       bts: "Unterstützung und Wartung von automatisierten Bankensystemen",
@@ -173,11 +176,14 @@ export const TRANSLATIONS = {
     footer: "Digital version available at {url} • Updated: December 2026",
     exp_details: {
       momenta: [
-        "Support for the validation of complex autopilot systems within the development collaboration with Mercedes-Benz Group",
-        "Execution of hardware and software tests under real-world driving conditions",
-        "Contribution to the early identification of critical system errors and stability issues",
-        "Collaboration in international development and validation environments",
-        "Experience with safety-critical testing processes in the field of autonomous driving and ADAS technologies"
+        "Project: Testing of Momenta Autopilot software on Mercedes-Benz vehicles",
+        "Testing and validation of complex autopilot systems in the automotive sector",
+        "Execution of hardware and software tests as Co-Driver / Safety Driver under real-world driving conditions: highway and urban",
+        "Proactive identification of system errors and stability issues",
+        "Test data management and submission to international development teams",
+        "First-level analysis, issue cases, and test reports for further root-cause analysis",
+        "Working with a data analysis framework for ADAS feature development",
+        "Experience with safety-critical testing processes in autonomous driving and ADAS technologies"
       ],
       bts: "Support and maintenance of automated banking systems",
       ts_field_items: [
@@ -273,12 +279,14 @@ export const SKILLS = {
 export const EXPERIENCE_BASE = [
   {
     company: "Momenta Europe GmbH",
+    company_de: "Momenta Europe GmbH, KI-Software für Fahrerassistenzsysteme und autonomes Fahren",
+    company_en: "Momenta Europe GmbH, AI Software for Driver Assistance Systems and Autonomous Driving",
     location_de: "Böblingen, Deutschland",
     location_en: "Böblingen, Germany",
     period: "Feb. 2023 – März 2023",
     period_en: "Feb. 2023 – Mar. 2023",
-    role_de: "Techniker im Testing",
-    role_en: "Testing Technician",
+    role_de: "ADAS Autonomous Driving Tester",
+    role_en: "ADAS Autonomous Driving Tester",
     item_key: "momenta"
   },
   {
