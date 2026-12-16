@@ -30,22 +30,22 @@ Font.register({
 // No complex nested sidebars or floated grids, which can cause parsers to read lines out of order.
 const styles = StyleSheet.create({
   page: {
-    paddingTop: 26,
-    paddingBottom: 32,
+    paddingTop: 24,
+    paddingBottom: 30,
     paddingHorizontal: 28,
     fontSize: 8.5,
     color: '#1e293b', // slate-800
     fontFamily: 'IBM Plex Sans',
-    lineHeight: 1.32,
+    lineHeight: 1.3,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 9,
+    marginBottom: 8,
     borderBottomWidth: 1.5,
     borderBottomColor: '#0f172a', // deep navy accent
-    paddingBottom: 7,
+    paddingBottom: 6,
   },
   headerTextContainer: {
     flexDirection: 'column',
@@ -89,15 +89,15 @@ const styles = StyleSheet.create({
     textDecoration: 'none',
   },
   photo: {
-    width: 52,
-    height: 64,
+    width: 50,
+    height: 62,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#cbd5e1',
     marginLeft: 12,
   },
   section: {
-    marginBottom: 8,
+    marginBottom: 7,
   },
   sectionTitle: {
     fontSize: 9.8,
@@ -130,7 +130,7 @@ const styles = StyleSheet.create({
   },
   // Experience item structures
   expItem: {
-    marginBottom: 6.5,
+    marginBottom: 5.5,
   },
   expHeader: {
     flexDirection: 'row',
@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   },
   footer: {
     position: 'absolute',
-    bottom: 14,
+    bottom: 12,
     left: 28,
     right: 28,
     textAlign: 'center',
@@ -340,6 +340,29 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
                 <Text style={styles.expPeriod}>{edu.period}</Text>
               </View>
               <Text style={{ fontSize: 8, color: '#2563eb', fontWeight: 'bold' }}>{edu.institution}</Text>
+            </View>
+          ))}
+        </View>
+
+        {/* Language & Integration Courses */}
+        <View style={styles.section}>
+          {T.language_courses.map((course, idx) => (
+            <View key={idx} style={styles.expItem} wrap={false}>
+              {idx === 0 && (
+                <Text style={styles.sectionTitle}>{T.sections.languageCourses}</Text>
+              )}
+              <View style={styles.expHeader}>
+                <Text style={styles.expRole}>{course.title}</Text>
+                <Text style={styles.expPeriod}>{course.period}</Text>
+              </View>
+              <View style={styles.expSubHeader}>
+                <Text style={styles.expCompany}>{course.institution}</Text>
+              </View>
+              <View style={styles.bulletList}>
+                {course.items.map((item, i) => (
+                  <Text key={i} style={styles.bulletItem}>• {item}</Text>
+                ))}
+              </View>
             </View>
           ))}
         </View>

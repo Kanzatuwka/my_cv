@@ -327,6 +327,28 @@ export default function App() {
                 </div>
               </section>
 
+              {/* Language & Integration Courses */}
+              <section className="mb-10">
+                <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
+                  <span className="w-2 h-6 bg-blue-600"></span> {T.sections.languageCourses}
+                </h2>
+                <div className="space-y-6">
+                  {T.language_courses.map((course, idx) => (
+                    <div key={idx} className="relative pl-8 border-l border-slate-100">
+                      <div className="absolute -left-[4px] top-0 w-2 h-2 rounded-full bg-slate-300"></div>
+                      <div className="mb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{course.period}</div>
+                      <h4 className="text-base font-bold leading-tight italic text-slate-900">{course.title}</h4>
+                      <p className="text-xs font-medium text-blue-600 mb-2">{course.institution}</p>
+                      <ul className="text-xs text-slate-500 space-y-1 ml-4 list-disc">
+                        {course.items.map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
               {/* Further Training & Projects (Keyword Focus) */}
               <section id="projects" className="mb-10">
                 <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">

@@ -20,6 +20,13 @@ export interface ProjectItem {
   demoUrl: string;
 }
 
+export interface LanguageCourseItem {
+  title: string;
+  period: string;
+  institution: string;
+  items: string[];
+}
+
 export const TRANSLATIONS = {
   de: {
     nav: {
@@ -44,6 +51,7 @@ export const TRANSLATIONS = {
       techProfile: "Technisches Profil",
       experience: "Berufserfahrung",
       education: "Akademische Ausbildung",
+      languageCourses: "Sprach- & Integrationskurse",
       keywordTrainingProjects: "Weiterbildung & Projekte"
     },
     contact: "Kontakt",
@@ -137,7 +145,29 @@ export const TRANSLATIONS = {
         demoLabel: "bookshelf.mikesmarthome.de",
         demoUrl: "https://bookshelf.mikesmarthome.de"
       }
-    ] as ProjectItem[]
+    ] as ProjectItem[],
+    language_courses: [
+      {
+        title: "Berufssprachkurs Deutsch B2 (400 UE)",
+        period: "Nov. 2024 – Apr. 2025",
+        institution: "bbw Akademie für Betriebswirtschaftliche Weiterbildung GmbH, Berlin",
+        items: [
+          "Berufsbezogene Deutschsprachförderung (Basiskurs B2, Start: 21.11.2024)",
+          "Zertifizierter Abschluss „Deutsch-Test für den Beruf B2“ (telc / BAMF, Prüfung: 04.04.2025)"
+        ]
+      },
+      {
+        title: "Integrationskurs & Orientierungskurs (A1.1 – B1)",
+        period: "Nov. 2023 – Aug. 2024",
+        institution: "Volkshochschule Marzahn-Hellersdorf, Berlin",
+        items: [
+          "Deutsch A1.1 – A1.2 (200 UE): Nov. 2023 – Jan. 2024",
+          "Deutsch A2.1 – A2.2 (200 UE): Jan. 2024 – Apr. 2024",
+          "Deutsch B1.1 – B1.2 (200 UE): Apr. 2024 – Juni 2024 (Zertifikat DTZ B1, Juli 2024)",
+          "Orientierungskurs (100 UE): Juli 2024 – Aug. 2024 (Test „Leben in Deutschland“: 33/33 Punkte)"
+        ]
+      }
+    ] as LanguageCourseItem[]
   },
   en: {
     nav: {
@@ -162,6 +192,7 @@ export const TRANSLATIONS = {
       techProfile: "Technical Profile",
       experience: "Work Experience",
       education: "Academic Education",
+      languageCourses: "Language & Integration Courses",
       keywordTrainingProjects: "Further Training & Projects"
     },
     contact: "Contact",
@@ -255,7 +286,29 @@ export const TRANSLATIONS = {
         demoLabel: "bookshelf.mikesmarthome.de",
         demoUrl: "https://bookshelf.mikesmarthome.de"
       }
-    ] as ProjectItem[]
+    ] as ProjectItem[],
+    language_courses: [
+      {
+        title: "Vocational German Language Course B2 (400 Lessons)",
+        period: "Nov. 2024 – Apr. 2025",
+        institution: "bbw Akademie für Betriebswirtschaftliche Weiterbildung GmbH, Berlin",
+        items: [
+          "Job-related German language training (Basic Course B2, start: 21.11.2024)",
+          "Certified qualification \"Deutsch-Test für den Beruf B2\" (telc / BAMF, exam: 04.04.2025)"
+        ]
+      },
+      {
+        title: "Integration Course & Orientation Course (A1.1 – B1)",
+        period: "Nov. 2023 – Aug. 2024",
+        institution: "Volkshochschule Marzahn-Hellersdorf, Berlin",
+        items: [
+          "German A1.1 – A1.2 (200 Lessons): Nov. 2023 – Jan. 2024",
+          "German A2.1 – A2.2 (200 Lessons): Jan. 2024 – Apr. 2024",
+          "German B1.1 – B1.2 (200 Lessons): Apr. 2024 – June 2024 (DTZ B1 Certificate, July 2024)",
+          "Orientation Course (100 Lessons): July 2024 – Aug. 2024 (\"Leben in Deutschland\" Test: 33/33 points)"
+        ]
+      }
+    ] as LanguageCourseItem[]
   }
 };
 
