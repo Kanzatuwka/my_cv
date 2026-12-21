@@ -7,12 +7,8 @@ import React from 'react';
 import { Page, Text, View, Document, StyleSheet, Font, Link, Image } from '@react-pdf/renderer';
 import { 
   Language, 
-  TRANSLATIONS, 
-  PROFILE, 
-  SKILLS, 
-  EXPERIENCE_BASE, 
-  EDUCATION_BASE, 
-  LANGUAGES_DATA 
+  ResumeVariant,
+  DEFAULT_VARIANT
 } from '../constants';
 import profilePhoto from '../assets/images/profile.png';
 
@@ -193,11 +189,16 @@ const styles = StyleSheet.create({
 
 interface ResumePDFProps {
   lang: Language;
+  variant?: ResumeVariant;
 }
 
-export const ResumePDF = ({ lang }: ResumePDFProps) => {
-  const T = TRANSLATIONS[lang];
-  const L = LANGUAGES_DATA[lang];
+export const ResumePDF = ({ lang, variant = DEFAULT_VARIANT }: ResumePDFProps) => {
+  const T = variant.translations[lang];
+  const P = variant.profile;
+  const S = variant.skills;
+  const EXP = variant.experience;
+  const EDU = variant.education;
+  const L = variant.languages[lang];
 
   // Helper elements to prevent duplication in layout
   const cleanUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
@@ -208,25 +209,25 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         {/* ATS-Optimized Header */}
         <View style={styles.header}>
           <View style={styles.headerTextContainer}>
-            <Text style={styles.name}>{PROFILE.name}</Text>
+            <Text style={styles.name}>{P.name}</Text>
             <Text style={styles.title}>{T.profile.title}</Text>
             
             <View style={styles.contactContainer}>
               <Text style={styles.contactItem}>{T.profile.location}</Text>
               <Text style={styles.bulletDivider}>•</Text>
               
-              <Link style={styles.contactLink} src={`mailto:${PROFILE.email}`}>
-                <Text style={styles.contactItem}>{PROFILE.email}</Text>
+              <Link style={styles.contactLink} src={`mailto:${P.email}`}>
+                <Text style={styles.contactItem}>{P.email}</Text>
               </Link>
               <Text style={styles.bulletDivider}>•</Text>
               
-              <Link style={styles.contactLink} src={PROFILE.linkedin}>
-                <Text style={styles.contactItem}>{cleanUrl(PROFILE.linkedin)}</Text>
+              <Link style={styles.contactLink} src={P.linkedin}>
+                <Text style={styles.contactItem}>{cleanUrl(P.linkedin)}</Text>
               </Link>
               <Text style={styles.bulletDivider}>•</Text>
               
-              <Link style={styles.contactLink} src={PROFILE.github}>
-                <Text style={styles.contactItem}>{cleanUrl(PROFILE.github)}</Text>
+              <Link style={styles.contactLink} src={P.github}>
+                <Text style={styles.contactItem}>{cleanUrl(P.github)}</Text>
               </Link>
             </View>
           </View>
@@ -253,17 +254,17 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
           
           <Text style={styles.skillLine}>
             <Text style={styles.skillLabel}>{T.skill_headers.core}: </Text>
-            <Text style={styles.skillText}>{SKILLS.core.join(', ')}</Text>
+            <Text style={styles.skillText}>{S.core.join(', ')}</Text>
           </Text>
 
           <Text style={styles.skillLine}>
             <Text style={styles.skillLabel}>{T.skill_headers.ai}: </Text>
-            <Text style={styles.skillText}>{SKILLS.ai.join(', ')}</Text>
+            <Text style={styles.skillText}>{S.ai.join(', ')}</Text>
           </Text>
           
           <Text style={styles.skillLine}>
             <Text style={styles.skillLabel}>{T.skill_headers.mobile}: </Text>
-            <Text style={styles.skillText}>{SKILLS.tech.join(', ')}</Text>
+            <Text style={styles.skillText}>{S.tech.join(', ')}</Text>
           </Text>
 
           <Text style={styles.skillLine}>
@@ -279,11 +280,11 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
           <Text style={styles.sectionTitle}>{T.sections.qualification}</Text>
           <View style={styles.expItem}>
             <View style={styles.expHeader}>
-              <Text style={styles.expRole}>{lang === 'de' ? EDUCATION_BASE[0].degree_de : EDUCATION_BASE[0].degree_en}</Text>
-              <Text style={styles.expPeriod}>{lang === 'de' ? EDUCATION_BASE[0].period : EDUCATION_BASE[0].period_en}</Text>
+              <Text style={styles.expRole}>{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</Text>
+              <Text style={styles.expPeriod}>{lang === 'de' ? EDU[0].period : EDU[0].period_en}</Text>
             </View>
             <View style={styles.expSubHeader}>
-              <Text style={styles.expCompany}>{EDUCATION_BASE[0].institution}</Text>
+              <Text style={styles.expCompany}>{EDU[0].institution}</Text>
               <Text style={styles.expLocation}>Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}</Text>
             </View>
             <View style={styles.bulletList}>
@@ -296,7 +297,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
 
         {/* Work Experience */}
         <View style={styles.section}>
-          {EXPERIENCE_BASE.map((exp, idx) => (
+          {EXP.map((exp, idx) => (
             <View key={idx} style={styles.expItem} wrap={false}>
               {idx === 0 && (
                 <Text style={styles.sectionTitle}>{T.sections.experience}</Text>
@@ -307,7 +308,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
               </View>
               <View style={styles.expSubHeader}>
                 <Text style={styles.expCompany}>
-                  {lang === 'de' ? ((exp as any).company_de || exp.company) : ((exp as any).company_en || exp.company)}
+                  {lang === 'de' ? (exp.company_de || exp.company) : (exp.company_en || exp.company)}
                 </Text>
                 <Text style={styles.expLocation}>{lang === 'de' ? exp.location_de : exp.location_en}</Text>
               </View>
@@ -331,7 +332,7 @@ export const ResumePDF = ({ lang }: ResumePDFProps) => {
         {/* Traditional Academic Education */}
         <View style={styles.section} wrap={false}>
           <Text style={styles.sectionTitle}>{T.sections.education}</Text>
-          {EDUCATION_BASE.filter(e => !e.isQual).map((edu, idx) => (
+          {EDU.filter(e => !e.isQual).map((edu, idx) => (
             <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
               <View style={styles.expHeader}>
                 <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', flex: 1, paddingRight: 8 }}>

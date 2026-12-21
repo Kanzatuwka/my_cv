@@ -77,20 +77,14 @@ export const TRANSLATIONS = {
       ],
       bts: "Unterstützung und Wartung von automatisierten Bankensystemen",
       ts_field_items: [
-        "Leitung eines Teams (7–10 Mitarbeitende) bei Smartphone-Field-Tests in Mobilfunknetzen internationaler Zielmärkte vor Markteinführung",
-        "Erfolgreiche Rekrutierung und Einarbeitung eines neuen lokalen Field-Test-Teams in Thailand",
-        "Durchführung von Schulungen für neue Mitarbeiter zur Verkürzung der Einarbeitungszeit",
-        "Verbesserung der Kommunikation zwischen lokalen Testteams und internationalen Stakeholdern",
-        "Unterstützung von Smartphone- und Smart-Vehicle-Projekten in 4G-/5G-Testumgebungen",
-        "Hohe Projektzuverlässigkeit durch termingerechte Testdurchführung und konsistente Reporting-Qualität"
+        "Leitung eines Teams (7–10 Mitarbeitende) bei 4G/5G-Smartphone-Field-Tests in internationalen Zielmärkten vor Markteinführung sowie Koordination und Unterstützung von Teams bei Projekteinsätzen (u. a. in den unten genannten Märkten sowie zusätzlich in Frankreich)",
+        "Aufbau, Schulung und Betreuung eines lokalen Field-Testing-Teams in Thailand",
+        "Mitwirkung an Auswahlkriterien und Durchführung von Bewerbungsgesprächen gemeinsam mit HR"
       ],
       ts_eng_items: [
-        "Erfolgreiche Durchführung und Begleitung globaler Telekommunikations- und Mobilfunkprojekte mit einer termingerechten Lieferquote von 100 %",
-        "Durchführung von über 500+ Netzwerk- und Funktionstests auf Prototypgeräten",
-        "Reduzierung der Fehleranalysezeit durch effiziente Log-Auswertung und strukturierte Bug-Reports",
-        "Zusammenarbeit mit internationalen Kunden, Netzbetreibern und Entwicklungsteams in multikulturellen Umgebungen",
-        "Erfahrung mit 4G/5G-Testumgebungen sowie Carrier-Validierung für globale Smartphone-Hersteller",
-        "Verbesserung der Kundenzufriedenheit durch stabile Projektausführung ohne kritische Eskalation"
+        "Durchführung von über 500+ Netzwerk- und Funktionstests auf Prototyp-Geräten (u. a. Xiaomi, Redmi, Poco, Vivo, OnePlus und Oppo) in 4G/5G-Testumgebungen sowie Carrier-Validierung",
+        "Vor-Ort-Einsätze bei internationalen Telekommunikationsprojekten u. a. in Rumänien, Schweden, Thailand, Belarus, Italien und den VAE",
+        "Log-Analyse, systematische Fehlerreproduktion und Erstellung technischer Bug-Reports sowie 100 % pünktliche Projektübergabe"
       ]
     },
     qual_items: [
@@ -218,20 +212,14 @@ export const TRANSLATIONS = {
       ],
       bts: "Support and maintenance of automated banking systems",
       ts_field_items: [
-        "Led a team of 7–10 engineers in pre-launch smartphone field testing across target-market mobile carrier networks",
-        "Successful recruitment and onboarding of a new local field testing team in Thailand",
-        "Execution of training sessions for new employees to accelerate onboarding",
-        "Improvement of communication between local testing teams and international stakeholders",
-        "Support of smartphone and smart vehicle projects in 4G/5G testing environments",
-        "High project reliability through on-time test execution and consistent reporting quality"
+        "Led a team of 7–10 engineers in pre-launch 4G/5G smartphone field tests across international target markets, coordinating and supporting teams on project deployments (including the markets listed below plus France)",
+        "Built, trained, and supervised a local field-testing team in Thailand",
+        "Contributed to candidate selection criteria and conducted job interviews jointly with HR"
       ],
       ts_eng_items: [
-        "Successful execution and support of global telecommunication and mobile radio projects with a 100% on-time delivery rate",
-        "Execution of over 500+ network and functional tests on prototype devices",
-        "Reduction of bug analysis time through efficient log analysis and structured bug reports",
-        "Collaboration with international customers, mobile operators, and development teams in multicultural environments",
-        "Experience with 4G/5G test environments and carrier validation for global smartphone manufacturers",
-        "Improvement of customer satisfaction through stable project execution without critical escalations"
+        "Executed 500+ network and functional tests on prototype devices (including Xiaomi, Redmi, Poco, Vivo, OnePlus, and Oppo) in 4G/5G test environments and carrier validation",
+        "On-site deployments for international telecommunications projects across Romania, Sweden, Thailand, Belarus, Italy, and the UAE",
+        "Log analysis, systematic bug reproduction, and technical bug reporting with 100% on-time project delivery"
       ]
     },
     qual_items: [
@@ -344,8 +332,8 @@ export const EXPERIENCE_BASE = [
   },
   {
     company: "ThunderSoft",
-    location_de: "Kiew, Ukraine",
-    location_en: "Kyiv, Ukraine",
+    location_de: "Remote / International",
+    location_en: "Remote / International",
     period: "Nov. 2021 – Jan. 2023",
     period_en: "Nov. 2021 – Jan. 2023",
     role_de: "Teamleiter / Field Test Engineer",
@@ -354,8 +342,8 @@ export const EXPERIENCE_BASE = [
   },
   {
     company: "ThunderSoft",
-    location_de: "Kiew, Ukraine",
-    location_en: "Kyiv, Ukraine",
+    location_de: "Remote / International",
+    location_en: "Remote / International",
     period: "Juli 2020 – Nov. 2021",
     period_en: "Jul. 2020 – Nov. 2021",
     role_de: "Field Test Engineer",
@@ -415,3 +403,53 @@ export const LANGUAGES_DATA = {
     { lang: "Chinese", level: "Intermediate" }
   ]
 };
+
+export interface ExperienceItem {
+  company: string;
+  company_de?: string;
+  company_en?: string;
+  location_de: string;
+  location_en: string;
+  period: string;
+  period_en: string;
+  role_de: string;
+  role_en: string;
+  item_key?: string;
+  key?: string;
+}
+
+export interface EducationItem {
+  degree_de: string;
+  degree_en: string;
+  institution: string;
+  period: string;
+  period_en?: string;
+  status_de?: string;
+  status_en?: string;
+  isQual?: boolean;
+}
+
+export interface ResumeVariant {
+  id: string;
+  label: string;
+  filePrefix: string;
+  translations: typeof TRANSLATIONS;
+  profile: typeof PROFILE;
+  skills: typeof SKILLS;
+  experience: ExperienceItem[];
+  education: EducationItem[];
+  languages: typeof LANGUAGES_DATA;
+}
+
+export const DEFAULT_VARIANT: ResumeVariant = {
+  id: 'software',
+  label: 'Software & Web Dev',
+  filePrefix: 'CV_Oleksandr_Prykhodko',
+  translations: TRANSLATIONS,
+  profile: PROFILE,
+  skills: SKILLS,
+  experience: EXPERIENCE_BASE,
+  education: EDUCATION_BASE,
+  languages: LANGUAGES_DATA
+};
+

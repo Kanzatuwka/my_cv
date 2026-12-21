@@ -21,13 +21,9 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import { 
   Language, 
-  TRANSLATIONS, 
-  PROFILE, 
-  SKILLS, 
-  EXPERIENCE_BASE, 
-  EDUCATION_BASE, 
-  LANGUAGES_DATA 
+  DEFAULT_VARIANT
 } from './constants';
+import { AVAILABLE_VARIANTS } from './utils/variants';
 import { ResumePDF } from './components/ResumePDF';
 import { PDFDownloadLink } from '@react-pdf/renderer';
 import profilePhoto from './assets/images/profile.png';
@@ -35,9 +31,17 @@ import profilePhoto from './assets/images/profile.png';
 export default function App() {
   const [lang, setLang] = useState<Language>('de');
   const [qrOpen, setQrOpen] = useState(false);
+  const [activeVariantId, setActiveVariantId] = useState<string>(DEFAULT_VARIANT.id);
   const currentUrl = 'https://kanzatuwka.github.io/my_cv/';
   
-  const T = TRANSLATIONS[lang];
+  const activeVariant = AVAILABLE_VARIANTS.find(v => v.id === activeVariantId) ?? DEFAULT_VARIANT;
+  const hasLocalVariants = AVAILABLE_VARIANTS.length > 1;
+  const T = activeVariant.translations[lang];
+  const P = activeVariant.profile;
+  const S = activeVariant.skills;
+  const EXP = activeVariant.experience;
+  const EDU = activeVariant.education;
+  const L = activeVariant.languages[lang];
 
   const handleDownloadLegacy = (targetLang: Language) => {
     setLang(targetLang);
@@ -99,8 +103,33 @@ export default function App() {
 
       {/* Main Content */}
       <main className="max-w-6xl mx-auto px-6 pt-32 pb-24">
+        {hasLocalVariants && (
+          <div className="mb-6 bg-amber-50 border border-amber-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-amber-800">
+              <span className="w-2 h-2 bg-amber-500 rounded-full"></span>
+              Local Variants (Dev Only • Not on GitHub)
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {AVAILABLE_VARIANTS.map((v) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  onClick={() => setActiveVariantId(v.id)}
+                  className={`px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider border transition-colors cursor-pointer ${
+                    v.id === activeVariant.id
+                      ? 'bg-slate-900 text-white border-slate-900'
+                      : 'bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  {v.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <motion.div 
-          key={lang} /* Force re-animation on lang change */
+          key={`${activeVariant.id}-${lang}`} /* Force re-animation on variant/lang change */
           variants={containerVariants}
           initial="hidden"
           animate="visible"
@@ -112,7 +141,7 @@ export default function App() {
             <motion.div variants={itemVariants} className="bg-white border-l-4 border-blue-600 shadow-sm flex items-stretch justify-between min-w-0 overflow-hidden">
               <div className="min-w-0 flex-1 text-left p-5 sm:p-6 pr-3 flex flex-col justify-center">
                 <h1 className="text-xl sm:text-2xl md:text-xl lg:text-2xl font-black tracking-tight leading-[1.1] uppercase text-slate-900 break-words">
-                  {PROFILE.name}
+                  {P.name}
                 </h1>
                 <p className="mt-2 text-blue-600 font-bold uppercase tracking-wider text-[9px] sm:text-[10px] leading-tight">
                   {T.profile.title}
@@ -120,7 +149,7 @@ export default function App() {
               </div>
               <img 
                 src={profilePhoto} 
-                alt={PROFILE.name}
+                alt={P.name}
                 referrerPolicy="no-referrer"
                 className="w-24 sm:w-28 md:w-24 lg:w-28 object-cover flex-shrink-0 transition-all duration-300 hover:scale-[1.04]"
                 style={{ imageRendering: '-webkit-optimize-contrast' }}
@@ -134,15 +163,17 @@ export default function App() {
               </h2>
               <div className="grid grid-cols-2 gap-3">
                 <PDFDownloadLink 
-                  document={<ResumePDF lang="de" />} 
-                  fileName="CV_Oleksandr_Prykhodko_DE.pdf"
+                  key={`${activeVariant.id}-de`}
+                  document={<ResumePDF lang="de" variant={activeVariant} />} 
+                  fileName={`${activeVariant.filePrefix}_DE.pdf`}
                   className="bg-white text-blue-600 py-2 px-3 rounded text-xs font-bold hover:bg-blue-50 transition-colors flex items-center justify-center gap-2"
                 >
                   {({ loading }) => (loading ? '...' : 'DE')}
                 </PDFDownloadLink>
                 <PDFDownloadLink 
-                  document={<ResumePDF lang="en" />} 
-                  fileName="CV_Oleksandr_Prykhodko_EN.pdf"
+                  key={`${activeVariant.id}-en`}
+                  document={<ResumePDF lang="en" variant={activeVariant} />} 
+                  fileName={`${activeVariant.filePrefix}_EN.pdf`}
                   className="bg-blue-700 text-white py-2 px-3 rounded text-xs font-bold hover:bg-blue-800 transition-colors flex items-center justify-center gap-2"
                 >
                   {({ loading }) => (loading ? '...' : 'EN')}
@@ -158,13 +189,13 @@ export default function App() {
               <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{T.contact}</h2>
               <div className="text-sm space-y-3 font-medium">
                 <p className="flex items-center gap-3"><MapPin size={16} className="text-slate-400" /> {T.profile.location}</p>
-                <a href={`mailto:${PROFILE.email}`} className="flex items-center gap-3 hover:text-blue-600 transition-colors">
-                  <Mail size={16} className="text-slate-400" /> {PROFILE.email}
+                <a href={`mailto:${P.email}`} className="flex items-center gap-3 hover:text-blue-600 transition-colors">
+                  <Mail size={16} className="text-slate-400" /> {P.email}
                 </a>
-                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-blue-600 underline">
+                <a href={P.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-blue-600 underline">
                   <Linkedin size={16} className="flex-shrink-0" /> LinkedIn
                 </a>
-                <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-blue-600 underline">
+                <a href={P.github} target="_blank" rel="noreferrer" className="flex items-center gap-3 text-blue-600 underline">
                   <Github size={16} className="flex-shrink-0" /> GitHub
                 </a>
               </div>
@@ -174,7 +205,7 @@ export default function App() {
             <motion.div variants={itemVariants} className="bg-white p-6 border border-slate-200">
               <h2 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-4">{T.languages}</h2>
               <div className="space-y-3">
-                {LANGUAGES_DATA[lang].map(l => (
+                {L.map(l => (
                   <div key={l.lang} className="flex justify-between items-center text-sm">
                     <span className="font-semibold">{l.lang}</span>
                     <span className="text-slate-500 italic text-xs">{l.level}</span>
@@ -191,7 +222,7 @@ export default function App() {
               >
               <div>
                 <p className="text-[9px] uppercase tracking-widest opacity-60 mb-1">{T.scan.title}</p>
-                <p className="text-[10px] font-mono break-all">{PROFILE.github.replace('https://', '')}</p>
+                <p className="text-[10px] font-mono break-all">{P.github.replace('https://', '')}</p>
               </div>
               <div className="w-14 h-14 bg-white p-0.5 rounded-sm overflow-hidden group-hover:scale-110 transition-transform">
                 <QRCodeSVG value={currentUrl} size={56} level="L" />
@@ -227,9 +258,9 @@ export default function App() {
                 </h2>
                 <div className="relative pl-8 border-l border-slate-200">
                   <div className="absolute -left-[5px] top-0 w-[9px] h-[9px] rounded-full bg-blue-600"></div>
-                  <div className="mb-1 text-xs font-bold text-blue-600 uppercase tracking-widest">{lang === 'de' ? EDUCATION_BASE[0].period : EDUCATION_BASE[0].period_en}</div>
-                  <h3 className="text-xl font-black italic">{lang === 'de' ? EDUCATION_BASE[0].degree_de : EDUCATION_BASE[0].degree_en}</h3>
-                  <p className="text-slate-600 font-medium italic mb-3">{EDUCATION_BASE[0].institution}</p>
+                  <div className="mb-1 text-xs font-bold text-blue-600 uppercase tracking-widest">{lang === 'de' ? EDU[0].period : EDU[0].period_en}</div>
+                  <h3 className="text-xl font-black italic">{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</h3>
+                  <p className="text-slate-600 font-medium italic mb-3">{EDU[0].institution}</p>
                   <ul className="text-sm text-slate-600 space-y-2 list-none ml-0">
                     {T.qual_items.map((item, i) => (
                       <li key={i} className="flex items-start gap-2">
@@ -250,7 +281,7 @@ export default function App() {
                   <div>
                     <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.core}</h5>
                     <div className="flex flex-wrap gap-2">
-                      {SKILLS.core.map(s => (
+                      {S.core.map(s => (
                         <span key={s} className="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-mono border border-slate-200 uppercase">{s}</span>
                       ))}
                     </div>
@@ -258,7 +289,7 @@ export default function App() {
                   <div>
                     <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.mobile}</h5>
                     <div className="flex flex-wrap gap-2">
-                      {SKILLS.tech.map(s => (
+                      {S.tech.map(s => (
                         <span key={s} className="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-mono border border-slate-200 uppercase">{s}</span>
                       ))}
                     </div>
@@ -266,7 +297,7 @@ export default function App() {
                   <div className="sm:col-span-2">
                     <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.ai}</h5>
                     <div className="flex flex-wrap gap-2">
-                      {SKILLS.ai.map(s => (
+                      {S.ai.map(s => (
                         <span key={s} className="px-2 py-1 bg-slate-100 text-slate-700 text-[10px] font-mono border border-slate-200 uppercase">{s}</span>
                       ))}
                     </div>
@@ -274,7 +305,7 @@ export default function App() {
                   <div className="sm:col-span-2">
                     <h5 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-3">{T.skill_headers.soft}</h5>
                     <div className="flex flex-wrap gap-2">
-                      {SKILLS.soft[lang].map(s => (
+                      {S.soft[lang].map(s => (
                         <span key={s} className="px-2 py-1 bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-100 uppercase">{s}</span>
                       ))}
                     </div>
@@ -288,7 +319,7 @@ export default function App() {
                   <span className="w-2 h-6 bg-blue-600"></span> {T.sections.experience}
                 </h2>
                 <div className="space-y-8">
-                  {EXPERIENCE_BASE.map((exp, idx) => (
+                  {EXP.map((exp, idx) => (
                     <div key={idx} className="relative pl-8 border-l border-slate-100">
                       <div className="absolute -left-[4px] top-0 w-2 h-2 rounded-full bg-slate-300"></div>
                       <div className="mb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{lang === 'de' ? exp.period : exp.period_en}</div>
@@ -296,7 +327,7 @@ export default function App() {
                         {lang === 'de' ? (exp.role_de) : (exp.role_en)}
                       </h4>
                       <p className="text-sm font-medium text-blue-600 mb-3">
-                        {lang === 'de' ? ((exp as any).company_de || exp.company) : ((exp as any).company_en || exp.company)}, {lang === 'de' ? exp.location_de : exp.location_en}
+                        {lang === 'de' ? (exp.company_de || exp.company) : (exp.company_en || exp.company)}, {lang === 'de' ? exp.location_de : exp.location_en}
                       </p>
                       {exp.item_key && (
                         <ul className="text-xs text-slate-500 space-y-1 ml-4 list-disc">
@@ -315,7 +346,7 @@ export default function App() {
                   <span className="w-2 h-6 bg-blue-600"></span> {T.sections.education}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  {EDUCATION_BASE.filter(e => !e.isQual).map((edu, idx) => (
+                  {EDU.filter(e => !e.isQual).map((edu, idx) => (
                     <div key={idx} className="space-y-1">
                       <p className="text-[10px] font-bold text-slate-400 uppercase">{edu.period}</p>
                       <h4 className="font-bold text-sm leading-tight italic">
