@@ -77,14 +77,14 @@ export const TRANSLATIONS = {
       ],
       bts: "Unterstützung und Wartung von automatisierten Bankensystemen",
       ts_field_items: [
-        "Leitung eines Teams (7–10 Mitarbeitende) bei 4G/5G-Smartphone-Field-Tests in internationalen Zielmärkten vor Markteinführung sowie Koordination und Unterstützung von Teams bei Projekteinsätzen (u. a. in den unten genannten Märkten sowie zusätzlich in Frankreich)",
+        "Leitung eines Teams (7–10 Mitarbeitende) bei 4G/5G-Smartphone-Field-Tests (u. a. Rumänien, Schweden, Thailand, Belarus, Italien, VAE sowie Frankreich) nach vorgegebenen Testfällen, Zeitplänen und Reporting-Prozessen",
         "Aufbau, Schulung und Betreuung eines lokalen Field-Testing-Teams in Thailand",
-        "Mitwirkung an Auswahlkriterien und Durchführung von Bewerbungsgesprächen gemeinsam mit HR"
+        "Mitwirkung an Auswahlkriterien und Bewerbungsgesprächen gemeinsam mit HR"
       ],
       ts_eng_items: [
-        "Durchführung von über 500+ Netzwerk- und Funktionstests auf Prototyp-Geräten (u. a. Xiaomi, Redmi, Poco, Vivo, OnePlus und Oppo) in 4G/5G-Testumgebungen sowie Carrier-Validierung",
-        "Vor-Ort-Einsätze bei internationalen Telekommunikationsprojekten u. a. in Rumänien, Schweden, Thailand, Belarus, Italien und den VAE",
-        "Log-Analyse, systematische Fehlerreproduktion und Erstellung technischer Bug-Reports sowie 100 % pünktliche Projektübergabe"
+        "Durchführung von über 500 Netzwerk-, Funktions- und Application-Tests (Voice, SMS, Mobile Data, Connectivity) auf Prototyp-Geräten (Xiaomi, Redmi, Poco, Vivo, OnePlus, Oppo) über 2G–5G inkl. Carrier-Validierung",
+        "Indoor-, Outdoor- und Drive-Testing bei internationalen Projekten (Rumänien, Schweden, Thailand, Belarus, Italien, VAE) nach Kundenvorgaben",
+        "Log-Mitschnitt & -Analyse, systematische Fehlerreproduktion, Bug-Reports und 100 % pünktliche Projektübergabe"
       ]
     },
     qual_items: [
@@ -204,14 +204,14 @@ export const TRANSLATIONS = {
       ],
       bts: "Support and maintenance of automated banking systems",
       ts_field_items: [
-        "Led a team of 7–10 engineers in pre-launch 4G/5G smartphone field tests across international target markets, coordinating and supporting teams on project deployments (including the markets listed below plus France)",
+        "Led a team of 7–10 engineers in 4G/5G smartphone field tests (including Romania, Sweden, Thailand, Belarus, Italy, the UAE, and France) following defined test cases, schedules, and reporting workflows",
         "Built, trained, and supervised a local field-testing team in Thailand",
-        "Contributed to candidate selection criteria and conducted job interviews jointly with HR"
+        "Contributed to candidate selection criteria and job interviews jointly with HR"
       ],
       ts_eng_items: [
-        "Executed 500+ network and functional tests on prototype devices (including Xiaomi, Redmi, Poco, Vivo, OnePlus, and Oppo) in 4G/5G test environments and carrier validation",
-        "On-site deployments for international telecommunications projects across Romania, Sweden, Thailand, Belarus, Italy, and the UAE",
-        "Log analysis, systematic bug reproduction, and technical bug reporting with 100% on-time project delivery"
+        "Executed 500+ network, functional, and application tests (Voice, SMS, Mobile Data, Connectivity) on prototype devices (Xiaomi, Redmi, Poco, Vivo, OnePlus, Oppo) across 2G–5G incl. carrier validation",
+        "Indoor, outdoor, and drive testing for international projects (Romania, Sweden, Thailand, Belarus, Italy, the UAE) per customer requirements",
+        "Log capturing & analysis, systematic bug reproduction, bug reports, and 100% on-time project delivery"
       ]
     },
     qual_items: [
