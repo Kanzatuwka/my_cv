@@ -195,79 +195,122 @@ interface ResumePDFProps {
 export const ResumePDF = ({ lang, variant = DEFAULT_VARIANT }: ResumePDFProps) => {
   const T = variant.translations[lang];
   const P = variant.profile;
-  const S = variant.skills;
+  const S = variant.localizedSkills?.[lang] ?? variant.skills;
   const EXP = variant.experience;
   const EDU = variant.education;
   const L = variant.languages[lang];
+  const isComfortable = variant.pdfDensity === 'comfortable';
+
+  const pageStyle = isComfortable
+    ? [styles.page, { paddingTop: 32, paddingBottom: 38, paddingHorizontal: 34, fontSize: 9.2, lineHeight: 1.4 }]
+    : styles.page;
+  const headerStyle = isComfortable
+    ? [styles.header, { marginBottom: 14, paddingBottom: 10 }]
+    : styles.header;
+  const photoStyle = isComfortable
+    ? [styles.photo, { width: 58, height: 72 }]
+    : styles.photo;
+  const sectionStyle = isComfortable
+    ? [styles.section, { marginBottom: 13 }]
+    : styles.section;
+  const sectionTitleStyle = isComfortable
+    ? [styles.sectionTitle, { fontSize: 10.5, marginBottom: 7, paddingBottom: 3 }]
+    : styles.sectionTitle;
+  const descStyle = isComfortable
+    ? [styles.description, { fontSize: 9, lineHeight: 1.42 }]
+    : styles.description;
+  const skillLineStyle = isComfortable
+    ? [styles.skillLine, { fontSize: 8.9, lineHeight: 1.38, marginBottom: 4.5 }]
+    : styles.skillLine;
+  const expItemStyle = isComfortable
+    ? [styles.expItem, { marginBottom: 11 }]
+    : styles.expItem;
+  const expRoleStyle = isComfortable
+    ? [styles.expRole, { fontSize: 10 }]
+    : styles.expRole;
+  const expSubHeaderStyle = isComfortable
+    ? [styles.expSubHeader, { fontSize: 9, marginBottom: 4 }]
+    : styles.expSubHeader;
+  const bulletItemStyle = isComfortable
+    ? [styles.bulletItem, { fontSize: 8.8, lineHeight: 1.38, marginBottom: 3 }]
+    : styles.bulletItem;
+  const eduItemStyle = isComfortable
+    ? { marginBottom: 8 }
+    : { marginBottom: 4 };
+  const eduDegreeStyle = isComfortable
+    ? { fontSize: 9.5, fontWeight: 'bold' as const, color: '#0f172a', flex: 1, paddingRight: 8 }
+    : { fontSize: 8.8, fontWeight: 'bold' as const, color: '#0f172a', flex: 1, paddingRight: 8 };
+  const eduInstStyle = isComfortable
+    ? { fontSize: 8.6, color: '#2563eb', fontWeight: 'bold' as const }
+    : { fontSize: 8, color: '#2563eb', fontWeight: 'bold' as const };
+  const footerStyle = isComfortable
+    ? [styles.footer, { left: 34, right: 34, bottom: 16 }]
+    : styles.footer;
 
   // Helper elements to prevent duplication in layout
   const cleanUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '');
 
   return (
     <Document>
-      <Page size="A4" style={styles.page}>
+      <Page size="A4" style={pageStyle}>
         {/* ATS-Optimized Header */}
-        <View style={styles.header}>
+        <View style={headerStyle}>
           <View style={styles.headerTextContainer}>
-            <Text style={styles.name}>{P.name}</Text>
-            <Text style={styles.title}>{T.profile.title}</Text>
+            <Text style={isComfortable ? [styles.name, { fontSize: 19, marginBottom: 4 }] : styles.name}>{P.name}</Text>
+            <Text style={isComfortable ? [styles.title, { fontSize: 10.2 }] : styles.title}>{T.profile.title}</Text>
             
-            <View style={styles.contactContainer}>
-              <Text style={styles.contactItem}>{T.profile.location}</Text>
+            <View style={isComfortable ? [styles.contactContainer, { marginTop: 6, fontSize: 8.5 }] : styles.contactContainer}>
+              <Text style={isComfortable ? [styles.contactItem, { fontSize: 8.5 }] : styles.contactItem}>{T.profile.location}</Text>
               <Text style={styles.bulletDivider}>•</Text>
               
               <Link style={styles.contactLink} src={`mailto:${P.email}`}>
-                <Text style={styles.contactItem}>{P.email}</Text>
+                <Text style={isComfortable ? [styles.contactItem, { fontSize: 8.5 }] : styles.contactItem}>{P.email}</Text>
               </Link>
               <Text style={styles.bulletDivider}>•</Text>
               
               <Link style={styles.contactLink} src={P.linkedin}>
-                <Text style={styles.contactItem}>{cleanUrl(P.linkedin)}</Text>
+                <Text style={isComfortable ? [styles.contactItem, { fontSize: 8.5 }] : styles.contactItem}>{cleanUrl(P.linkedin)}</Text>
               </Link>
               <Text style={styles.bulletDivider}>•</Text>
               
               <Link style={styles.contactLink} src={P.github}>
-                <Text style={styles.contactItem}>{cleanUrl(P.github)}</Text>
+                <Text style={isComfortable ? [styles.contactItem, { fontSize: 8.5 }] : styles.contactItem}>{cleanUrl(P.github)}</Text>
               </Link>
             </View>
           </View>
 
-          <Image style={styles.photo} src={profilePhoto} />
+          <Image style={photoStyle} src={profilePhoto} />
         </View>
 
         {/* Profile / Professional Summary */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{T.sections.intro}</Text>
-          <Text style={[styles.description, { marginBottom: 4 }]}>
+        <View style={sectionStyle}>
+          <Text style={sectionTitleStyle}>{T.sections.intro}</Text>
+          <Text style={[descStyle, { marginBottom: isComfortable ? 6 : 4 }]}>
             <Text style={styles.skillLabel}>{T.profile.profileLabel}: </Text>
             {T.profile.description}
           </Text>
-          <Text style={styles.description}>
+          <Text style={descStyle}>
             <Text style={styles.skillLabel}>{T.profile.goalsLabel}: </Text>
             {T.profile.goals}
           </Text>
         </View>
 
         {/* Core & Technical Skills */}
-        <View style={styles.section}>
-          <Text style={styles.sectionTitle}>{T.sections.techProfile}</Text>
+        <View style={sectionStyle}>
+          <Text style={sectionTitleStyle}>{T.sections.techProfile}</Text>
           
-          <Text style={styles.skillLine}>
-            <Text style={styles.skillLabel}>{T.skill_headers.core}: </Text>
-            <Text style={styles.skillText}>{S.core.join(', ')}</Text>
-          </Text>
+          {(variant.skillOrder ?? ['core', 'ai', 'mobile']).map((key) => {
+            const label = T.skill_headers[key];
+            const values = key === 'mobile' ? S.tech : S[key];
+            return (
+              <Text key={key} style={skillLineStyle}>
+                <Text style={styles.skillLabel}>{label}: </Text>
+                <Text style={styles.skillText}>{values.join(', ')}</Text>
+              </Text>
+            );
+          })}
 
-          <Text style={styles.skillLine}>
-            <Text style={styles.skillLabel}>{T.skill_headers.ai}: </Text>
-            <Text style={styles.skillText}>{S.ai.join(', ')}</Text>
-          </Text>
-          
-          <Text style={styles.skillLine}>
-            <Text style={styles.skillLabel}>{T.skill_headers.mobile}: </Text>
-            <Text style={styles.skillText}>{S.tech.join(', ')}</Text>
-          </Text>
-
-          <Text style={styles.skillLine}>
+          <Text style={skillLineStyle}>
             <Text style={styles.skillLabel}>{T.languages}: </Text>
             <Text style={styles.skillText}>
               {L.map(item => `${item.lang} (${item.level})`).join(', ')}
@@ -276,53 +319,55 @@ export const ResumePDF = ({ lang, variant = DEFAULT_VARIANT }: ResumePDFProps) =
         </View>
 
         {/* Current Qualification (Latest Highlighted Education) */}
-        <View style={styles.section} wrap={false}>
-          <Text style={styles.sectionTitle}>{T.sections.qualification}</Text>
-          <View style={styles.expItem}>
-            <View style={styles.expHeader}>
-              <Text style={styles.expRole}>{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</Text>
-              <Text style={styles.expPeriod}>{lang === 'de' ? EDU[0].period : EDU[0].period_en}</Text>
-            </View>
-            <View style={styles.expSubHeader}>
-              <Text style={styles.expCompany}>{EDU[0].institution}</Text>
-              <Text style={styles.expLocation}>Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}</Text>
-            </View>
-            <View style={styles.bulletList}>
-              {T.qual_items.map((item, i) => (
-                <Text key={i} style={styles.bulletItem}>• {item}</Text>
-              ))}
-            </View>
-          </View>
-        </View>
-
-        {/* Work Experience */}
-        <View style={styles.section}>
-          {EXP.map((exp, idx) => (
-            <View key={idx} style={styles.expItem} wrap={false}>
-              {idx === 0 && (
-                <Text style={styles.sectionTitle}>{T.sections.experience}</Text>
-              )}
+        {!variant.hideQualificationSection && EDU[0] && (
+          <View style={styles.section} wrap={false}>
+            <Text style={styles.sectionTitle}>{T.sections.qualification}</Text>
+            <View style={styles.expItem}>
               <View style={styles.expHeader}>
-                <Text style={styles.expRole}>{lang === 'de' ? exp.role_de : exp.role_en}</Text>
-                <Text style={styles.expPeriod}>{lang === 'de' ? exp.period : exp.period_en}</Text>
+                <Text style={styles.expRole}>{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</Text>
+                <Text style={styles.expPeriod}>{lang === 'de' ? EDU[0].period : EDU[0].period_en}</Text>
               </View>
               <View style={styles.expSubHeader}>
+                <Text style={styles.expCompany}>{EDU[0].institution}</Text>
+                <Text style={styles.expLocation}>Berlin, {lang === 'de' ? 'Deutschland' : 'Germany'}</Text>
+              </View>
+              <View style={styles.bulletList}>
+                {T.qual_items.map((item, i) => (
+                  <Text key={i} style={styles.bulletItem}>• {item}</Text>
+                ))}
+              </View>
+            </View>
+          </View>
+        )}
+
+        {/* Work Experience */}
+        <View style={sectionStyle}>
+          {EXP.map((exp, idx) => (
+            <View key={idx} style={expItemStyle} wrap={false}>
+              {idx === 0 && (
+                <Text style={sectionTitleStyle}>{T.sections.experience}</Text>
+              )}
+              <View style={styles.expHeader}>
+                <Text style={expRoleStyle}>{lang === 'de' ? exp.role_de : exp.role_en}</Text>
+                <Text style={isComfortable ? [styles.expPeriod, { fontSize: 8.6 }] : styles.expPeriod}>{lang === 'de' ? exp.period : exp.period_en}</Text>
+              </View>
+              <View style={expSubHeaderStyle}>
                 <Text style={styles.expCompany}>
                   {lang === 'de' ? (exp.company_de || exp.company) : (exp.company_en || exp.company)}
                 </Text>
-                <Text style={styles.expLocation}>{lang === 'de' ? exp.location_de : exp.location_en}</Text>
+                <Text style={isComfortable ? [styles.expLocation, { fontSize: 8.5 }] : styles.expLocation}>{lang === 'de' ? exp.location_de : exp.location_en}</Text>
               </View>
               
               {exp.item_key && (
                 <View style={styles.bulletList}>
                   {(T.exp_details as any)[exp.item_key].map((item: string, i: number) => (
-                    <Text key={i} style={styles.bulletItem}>• {item}</Text>
+                    <Text key={i} style={bulletItemStyle}>• {item}</Text>
                   ))}
                 </View>
               )}
               {exp.key && (
                 <View style={styles.bulletList}>
-                  <Text style={styles.bulletItem}>• {(T.exp_details as any)[exp.key]}</Text>
+                  <Text style={bulletItemStyle}>• {(T.exp_details as any)[exp.key]}</Text>
                 </View>
               )}
             </View>
@@ -330,91 +375,95 @@ export const ResumePDF = ({ lang, variant = DEFAULT_VARIANT }: ResumePDFProps) =
         </View>
 
         {/* Traditional Academic Education */}
-        <View style={styles.section} wrap={false}>
-          <Text style={styles.sectionTitle}>{T.sections.education}</Text>
+        <View style={sectionStyle} wrap={false}>
+          <Text style={sectionTitleStyle}>{T.sections.education}</Text>
           {EDU.filter(e => !e.isQual).map((edu, idx) => (
-            <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
+            <View key={idx} style={eduItemStyle} wrap={false}>
               <View style={styles.expHeader}>
-                <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', flex: 1, paddingRight: 8 }}>
+                <Text style={eduDegreeStyle}>
                   {lang === 'de' ? edu.degree_de : edu.degree_en}
                 </Text>
-                <Text style={styles.expPeriod}>{edu.period}</Text>
+                <Text style={isComfortable ? [styles.expPeriod, { fontSize: 8.6 }] : styles.expPeriod}>{edu.period}</Text>
               </View>
-              <Text style={{ fontSize: 8, color: '#2563eb', fontWeight: 'bold' }}>{edu.institution}</Text>
+              <Text style={eduInstStyle}>{edu.institution}</Text>
             </View>
           ))}
         </View>
 
         {/* Language & Integration Courses */}
-        <View style={styles.section}>
+        <View style={sectionStyle}>
           {T.language_courses.map((course, idx) => (
-            <View key={idx} style={styles.expItem} wrap={false}>
+            <View key={idx} style={expItemStyle} wrap={false}>
               {idx === 0 && (
-                <Text style={styles.sectionTitle}>{T.sections.languageCourses}</Text>
+                <Text style={sectionTitleStyle}>{T.sections.languageCourses}</Text>
               )}
               <View style={styles.expHeader}>
-                <Text style={styles.expRole}>{course.title}</Text>
-                <Text style={styles.expPeriod}>{course.period}</Text>
+                <Text style={expRoleStyle}>{course.title}</Text>
+                <Text style={isComfortable ? [styles.expPeriod, { fontSize: 8.6 }] : styles.expPeriod}>{course.period}</Text>
               </View>
-              <View style={styles.expSubHeader}>
+              <View style={expSubHeaderStyle}>
                 <Text style={styles.expCompany}>{course.institution}</Text>
               </View>
-              <View style={styles.bulletList}>
-                {course.items.map((item, i) => (
-                  <Text key={i} style={styles.bulletItem}>• {item}</Text>
-                ))}
-              </View>
+              {course.items.length > 0 && (
+                <View style={styles.bulletList}>
+                  {course.items.map((item, i) => (
+                    <Text key={i} style={bulletItemStyle}>• {item}</Text>
+                  ))}
+                </View>
+              )}
             </View>
           ))}
         </View>
 
         {/* Further Training & Projects (Keyword Focus) */}
-        <View style={styles.section}>
-          <View style={styles.expItem} wrap={false}>
-            <Text style={styles.sectionTitle}>{T.sections.keywordTrainingProjects}</Text>
-            <View style={styles.expHeader}>
-              <Text style={styles.expRole}>{T.keyword_training.title}</Text>
-              <Text style={styles.expPeriod}>{T.keyword_training.period}</Text>
-            </View>
-            <View style={styles.expSubHeader}>
-              <Text style={styles.expCompany}>{T.keyword_training.institution}</Text>
-              <Text style={styles.expLocation}>{T.keyword_training.location}</Text>
-            </View>
-            <View style={styles.bulletList}>
-              {T.keyword_training.items.map((item, idx) => (
-                <Text key={idx} style={styles.bulletItem}>
-                  • <Text style={styles.skillLabel}>{item.label}: </Text>
-                  {item.text}
-                </Text>
-              ))}
-            </View>
-          </View>
-
-          <View style={{ marginTop: 2 }}>
-            <View style={styles.bulletList}>
-              {T.projects.map((proj, idx) => (
-                <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
-                  {idx === 0 && (
-                    <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', marginBottom: 3, marginLeft: -8 }}>
-                      {T.projects_header}:
-                    </Text>
-                  )}
-                  <Text style={styles.bulletItem}>
-                    • <Text style={styles.skillLabel}>{proj.name} ({proj.subtitle}): </Text>
-                    {proj.description}{' '}
-                    <Text style={styles.skillLabel}>GitHub: </Text>
-                    <Link style={styles.contactLink} src={proj.githubUrl}>{proj.githubLabel}</Link>
-                    {' | '}
-                    <Text style={styles.skillLabel}>Demo: </Text>
-                    <Link style={styles.contactLink} src={proj.demoUrl}>{proj.demoLabel}</Link>
+        {!variant.hideProjectsSection && (
+          <View style={styles.section}>
+            <View style={styles.expItem} wrap={false}>
+              <Text style={styles.sectionTitle}>{T.sections.keywordTrainingProjects}</Text>
+              <View style={styles.expHeader}>
+                <Text style={styles.expRole}>{T.keyword_training.title}</Text>
+                <Text style={styles.expPeriod}>{T.keyword_training.period}</Text>
+              </View>
+              <View style={styles.expSubHeader}>
+                <Text style={styles.expCompany}>{T.keyword_training.institution}</Text>
+                <Text style={styles.expLocation}>{T.keyword_training.location}</Text>
+              </View>
+              <View style={styles.bulletList}>
+                {T.keyword_training.items.map((item, idx) => (
+                  <Text key={idx} style={styles.bulletItem}>
+                    • <Text style={styles.skillLabel}>{item.label}: </Text>
+                    {item.text}
                   </Text>
-                </View>
-              ))}
+                ))}
+              </View>
+            </View>
+
+            <View style={{ marginTop: 2 }}>
+              <View style={styles.bulletList}>
+                {T.projects.map((proj, idx) => (
+                  <View key={idx} style={{ marginBottom: 4 }} wrap={false}>
+                    {idx === 0 && (
+                      <Text style={{ fontSize: 8.8, fontWeight: 'bold', color: '#0f172a', marginBottom: 3, marginLeft: -8 }}>
+                        {T.projects_header}:
+                      </Text>
+                    )}
+                    <Text style={styles.bulletItem}>
+                      • <Text style={styles.skillLabel}>{proj.name} ({proj.subtitle}): </Text>
+                      {proj.description}{' '}
+                      <Text style={styles.skillLabel}>GitHub: </Text>
+                      <Link style={styles.contactLink} src={proj.githubUrl}>{proj.githubLabel}</Link>
+                      {' | '}
+                      <Text style={styles.skillLabel}>Demo: </Text>
+                      <Link style={styles.contactLink} src={proj.demoUrl}>{proj.demoLabel}</Link>
+                    </Text>
+                  </View>
+                ))}
+              </View>
             </View>
           </View>
-        </View>
+        )}
 
-        <Text style={styles.footer} fixed>
+        <Text style={footerStyle} fixed>
           {T.footer.replace('{url}', 'kanzatuwka.github.io')}
         </Text>
       </Page>

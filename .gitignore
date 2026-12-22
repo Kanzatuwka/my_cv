@@ -9,3 +9,4 @@ coverage/
 
 # Local-only CV variants (hidden from GitHub)
 src/local-variants/
+public/assets/aistudio/

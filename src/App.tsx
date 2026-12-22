@@ -38,7 +38,7 @@ export default function App() {
   const hasLocalVariants = AVAILABLE_VARIANTS.length > 1;
   const T = activeVariant.translations[lang];
   const P = activeVariant.profile;
-  const S = activeVariant.skills;
+  const S = activeVariant.localizedSkills?.[lang] ?? activeVariant.skills;
   const EXP = activeVariant.experience;
   const EDU = activeVariant.education;
   const L = activeVariant.languages[lang];
@@ -89,7 +89,9 @@ export default function App() {
             </div>
             <a href="#experience" className="hidden sm:block hover:text-blue-600 transition-colors uppercase">{T.nav.experience}</a>
             <a href="#skills" className="hidden sm:block hover:text-blue-600 transition-colors uppercase">{T.nav.skills}</a>
-            <a href="#projects" className="hidden sm:block hover:text-blue-600 transition-colors uppercase">{T.nav.projects}</a>
+            {!activeVariant.hideProjectsSection && (
+              <a href="#projects" className="hidden sm:block hover:text-blue-600 transition-colors uppercase">{T.nav.projects}</a>
+            )}
             <button 
               onClick={() => setQrOpen(true)}
               className="flex items-center gap-2 bg-slate-900 text-white px-3 py-1.5 rounded-sm hover:bg-slate-800 transition-all active:scale-95 shadow-sm"
@@ -252,25 +254,27 @@ export default function App() {
               </section>
 
               {/* Training Section */}
-              <section className="mb-10">
-                <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
-                  <span className="w-2 h-6 bg-blue-600"></span> {T.sections.qualification}
-                </h2>
-                <div className="relative pl-8 border-l border-slate-200">
-                  <div className="absolute -left-[5px] top-0 w-[9px] h-[9px] rounded-full bg-blue-600"></div>
-                  <div className="mb-1 text-xs font-bold text-blue-600 uppercase tracking-widest">{lang === 'de' ? EDU[0].period : EDU[0].period_en}</div>
-                  <h3 className="text-xl font-black italic">{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</h3>
-                  <p className="text-slate-600 font-medium italic mb-3">{EDU[0].institution}</p>
-                  <ul className="text-sm text-slate-600 space-y-2 list-none ml-0">
-                    {T.qual_items.map((item, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <CheckCircle size={14} className="text-blue-500 flex-shrink-0 mt-1" /> 
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </section>
+              {!activeVariant.hideQualificationSection && EDU[0] && (
+                <section className="mb-10">
+                  <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
+                    <span className="w-2 h-6 bg-blue-600"></span> {T.sections.qualification}
+                  </h2>
+                  <div className="relative pl-8 border-l border-slate-200">
+                    <div className="absolute -left-[5px] top-0 w-[9px] h-[9px] rounded-full bg-blue-600"></div>
+                    <div className="mb-1 text-xs font-bold text-blue-600 uppercase tracking-widest">{lang === 'de' ? EDU[0].period : EDU[0].period_en}</div>
+                    <h3 className="text-xl font-black italic">{lang === 'de' ? EDU[0].degree_de : EDU[0].degree_en}</h3>
+                    <p className="text-slate-600 font-medium italic mb-3">{EDU[0].institution}</p>
+                    <ul className="text-sm text-slate-600 space-y-2 list-none ml-0">
+                      {T.qual_items.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2">
+                          <CheckCircle size={14} className="text-blue-500 flex-shrink-0 mt-1" /> 
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              )}
 
               {/* Tech Stack Section */}
               <section id="skills" className="mb-10">
@@ -369,80 +373,84 @@ export default function App() {
                       <div className="absolute -left-[4px] top-0 w-2 h-2 rounded-full bg-slate-300"></div>
                       <div className="mb-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest">{course.period}</div>
                       <h4 className="text-base font-bold leading-tight italic text-slate-900">{course.title}</h4>
-                      <p className="text-xs font-medium text-blue-600 mb-2">{course.institution}</p>
-                      <ul className="text-xs text-slate-500 space-y-1 ml-4 list-disc">
-                        {course.items.map((item, i) => (
-                          <li key={i}>{item}</li>
-                        ))}
-                      </ul>
+                      <p className={`text-xs font-medium text-blue-600 ${course.items.length > 0 ? 'mb-2' : ''}`}>{course.institution}</p>
+                      {course.items.length > 0 && (
+                        <ul className="text-xs text-slate-500 space-y-1 ml-4 list-disc">
+                          {course.items.map((item, i) => (
+                            <li key={i}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
                     </div>
                   ))}
                 </div>
               </section>
 
               {/* Further Training & Projects (Keyword Focus) */}
-              <section id="projects" className="mb-10">
-                <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
-                  <span className="w-2 h-6 bg-blue-600"></span> {T.sections.keywordTrainingProjects}
-                </h2>
+              {!activeVariant.hideProjectsSection && (
+                <section id="projects" className="mb-10">
+                  <h2 className="text-lg font-bold border-b-2 border-slate-100 pb-2 mb-6 flex items-center gap-2">
+                    <span className="w-2 h-6 bg-blue-600"></span> {T.sections.keywordTrainingProjects}
+                  </h2>
 
-                <div className="mb-8">
-                  <div className="mb-1 text-[10px] font-bold text-blue-600 uppercase tracking-widest">
-                    {T.keyword_training.period} • {T.keyword_training.location}
+                  <div className="mb-8">
+                    <div className="mb-1 text-[10px] font-bold text-blue-600 uppercase tracking-widest">
+                      {T.keyword_training.period} • {T.keyword_training.location}
+                    </div>
+                    <h3 className="text-base font-bold leading-snug text-slate-900">
+                      {T.keyword_training.title}
+                    </h3>
+                    <p className="text-sm font-medium text-slate-600 italic mb-3">
+                      {T.keyword_training.institution}
+                    </p>
+                    <ul className="text-xs text-slate-600 space-y-2 ml-4 list-disc leading-relaxed">
+                      {T.keyword_training.items.map((item, idx) => (
+                        <li key={idx}>
+                          <span className="font-bold text-slate-800">{item.label}: </span>
+                          {item.text}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <h3 className="text-base font-bold leading-snug text-slate-900">
-                    {T.keyword_training.title}
-                  </h3>
-                  <p className="text-sm font-medium text-slate-600 italic mb-3">
-                    {T.keyword_training.institution}
-                  </p>
-                  <ul className="text-xs text-slate-600 space-y-2 ml-4 list-disc leading-relaxed">
-                    {T.keyword_training.items.map((item, idx) => (
-                      <li key={idx}>
-                        <span className="font-bold text-slate-800">{item.label}: </span>
-                        {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
 
-                <div>
-                  <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
-                    {T.projects_header}
-                  </h3>
-                  <div className="space-y-4">
-                    {T.projects.map((proj, idx) => (
-                      <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-sm space-y-2">
-                        <div className="flex flex-wrap items-baseline justify-between gap-2">
-                          <h4 className="text-sm font-bold text-slate-900">{proj.name}</h4>
-                          <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">{proj.subtitle}</span>
+                  <div>
+                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">
+                      {T.projects_header}
+                    </h3>
+                    <div className="space-y-4">
+                      {T.projects.map((proj, idx) => (
+                        <div key={idx} className="p-4 bg-slate-50 border border-slate-200 rounded-sm space-y-2">
+                          <div className="flex flex-wrap items-baseline justify-between gap-2">
+                            <h4 className="text-sm font-bold text-slate-900">{proj.name}</h4>
+                            <span className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">{proj.subtitle}</span>
+                          </div>
+                          <p className="text-xs text-slate-600 leading-relaxed">
+                            {proj.description}
+                          </p>
+                          <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium">
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 text-blue-600 hover:underline"
+                            >
+                              <Github size={12} /> GitHub: {proj.githubLabel}
+                            </a>
+                            <a
+                              href={proj.demoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 text-blue-600 hover:underline"
+                            >
+                              <ExternalLink size={12} /> Demo: {proj.demoLabel}
+                            </a>
+                          </div>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed">
-                          {proj.description}
-                        </p>
-                        <div className="flex flex-wrap gap-4 pt-1 text-xs font-medium">
-                          <a
-                            href={proj.githubUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-blue-600 hover:underline"
-                          >
-                            <Github size={12} /> GitHub: {proj.githubLabel}
-                          </a>
-                          <a
-                            href={proj.demoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 text-blue-600 hover:underline"
-                          >
-                            <ExternalLink size={12} /> Demo: {proj.demoLabel}
-                          </a>
-                        </div>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </section>
+                </section>
+              )}
 
               <div className="mt-auto pt-6 border-t border-slate-100 text-[10px] text-slate-400 text-center">
                 <p>{T.footer.replace('{url}', 'kanzatuwka.github.io')}</p>
